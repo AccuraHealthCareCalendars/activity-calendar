@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="en" data-month="9" data-season="fall">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2F3A44">
+  <title>Activity Calendar</title>
+  <style>
+/* Neutral palette: slate/charcoal + soft terracotta accent */
+:root {
+  --slate: #2F3A44;
+  --slate-deep: #1F272E;
+  --slate-mid: #4A5864;
+  --accent: #C0703F;
+  --accent-deep: #9C5530;
+  --mid-tone: #6B5F58;
+  --cream: #F7F1DD;
+  --cream-soft: #FAFAFA;
+  --sage: #527267;
+  --sage-leaf: #7E994A;
+  --ink: #323E48;
+  --paper: #fffdf8;
+  --paper-edge: #e4dcc8;
+  --muted: #5c6770;
+  --rule: #d9d1c0;
+  --white: #ffffff;
+  --danger: #8b3a2a;
+  --shadow: 0 18px 40px rgba(47, 58, 68, 0.12);
+  --radius: 14px;
+  --cat-spiritual: #4a3b6b;
+  --cat-physical: #527267;
+  --cat-social: #b85a2a;
+  --cat-cognitive: #3E5566;
+  --cat-outing: #7E994A;
+  --cat-special: #C0703F;
+
+  --season-bg: #efe8d6;
+  --season-wash: #f4efe3;
+  --season-paper: #fffdf8;
+  --season-paper-edge: #e4dcc8;
+  --season-accent: #7E994A;
+  --season-accent-soft: #e7eedc;
+  --season-ink: #323E48;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html {
+  --paper: var(--season-paper);
+  --paper-edge: var(--season-paper-edge);
+}
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background:
+    var(--season-bg-image, none),
+    radial-gradient(1200px 520px at 50% -90px, var(--season-wash) 0%, transparent 62%),
+    var(--season-bg);
+  min-height: 100vh;
+  font-size: 17px;
+  line-height: 1.4;
+  transition: background-color 280ms ease;
+}
+
+h1, h2, h3, .print-community, .print-month, .print-label, .month-nav h2 {
+  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ---------- Seasonal months ---------- */
+/* January — winter, cool navy/ice, evergreen */
+html[data-month="1"] {
+  --season-bg: #d7e2ea;
+  --season-wash: #eef4f8;
+  --season-paper: #f6fafc;
+  --season-paper-edge: #c5d3de;
+  --season-accent: #2d5a45;
+  --season-accent-soft: #dce8e2;
+  --season-bg-image: radial-gradient(circle at 12% 18%, rgba(255,255,255,.55) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 12%, rgba(255,255,255,.4) 0 1.5px, transparent 3px);
+}
+/* February — winter + subtle hearts/warmth */
+html[data-month="2"] {
+  --season-bg: #eadde3;
+  --season-wash: #f7ecef;
+  --season-paper: #fdf7f8;
+  --season-paper-edge: #e0cdd4;
+  --season-accent: #8a4458;
+  --season-accent-soft: #f3e4e9;
+}
+/* March — early spring, thaw, soft green */
+html[data-month="3"] {
+  --season-bg: #e1eadf;
+  --season-wash: #eef5ee;
+  --season-paper: #f8fbf6;
+  --season-paper-edge: #cddbc9;
+  --season-accent: #6a8f72;
+  --season-accent-soft: #e5efe6;
+}
+/* April — spring blossoms */
+html[data-month="4"] {
+  --season-bg: #eadfe6;
+  --season-wash: #f6eef3;
+  --season-paper: #fff8fb;
+  --season-paper-edge: #e3d0db;
+  --season-accent: #8a6a86;
+  --season-accent-soft: #f3e7ef;
+}
+/* May — late spring garden */
+html[data-month="5"] {
+  --season-bg: #dce8d6;
+  --season-wash: #eef6ea;
+  --season-paper: #f7fbf4;
+  --season-paper-edge: #c9d9c0;
+  --season-accent: #527267;
+  --season-accent-soft: #e4eee6;
+}
+/* June — early summer, light and bright */
+html[data-month="6"] {
+  --season-bg: #e4eef4;
+  --season-wash: #f2f8fb;
+  --season-paper: #fbfdff;
+  --season-paper-edge: #c9d8e2;
+  --season-accent: #3d7ea6;
+  --season-accent-soft: #e3eef6;
+}
+/* July — summer + tasteful patriotic (slate + a little red) */
+html[data-month="7"] {
+  --season-bg: #e4eaf1;
+  --season-wash: #f3e8e1;
+  --season-paper: #fbf8f4;
+  --season-paper-edge: #d4c7bb;
+  --season-accent: #C0703F;
+  --season-accent-soft: #fde8e1;
+}
+/* August — late summer warmth */
+html[data-month="8"] {
+  --season-bg: #f0e4d0;
+  --season-wash: #f8eee0;
+  --season-paper: #fffaf2;
+  --season-paper-edge: #e2d0b4;
+  --season-accent: #c47a32;
+  --season-accent-soft: #f6ead8;
+}
+/* September — early fall gold/harvest */
+html[data-month="9"] {
+  --season-bg: #efe3c8;
+  --season-wash: #f6edd8;
+  --season-paper: #fff9ee;
+  --season-paper-edge: #e2d2ae;
+  --season-accent: #b8862c;
+  --season-accent-soft: #f4e9cf;
+}
+/* October — harvest/fall amber */
+html[data-month="10"] {
+  --season-bg: #edd6b4;
+  --season-wash: #f6e6cc;
+  --season-paper: #fff6ea;
+  --season-paper-edge: #e0c49a;
+  --season-accent: #c56a28;
+  --season-accent-soft: #f6e4d0;
+}
+/* November — late fall / thanksgiving warmth */
+html[data-month="11"] {
+  --season-bg: #e8d5c0;
+  --season-wash: #f3e6d4;
+  --season-paper: #fbf4ea;
+  --season-paper-edge: #d8c3a8;
+  --season-accent: #8a4f2c;
+  --season-accent-soft: #f0e2d2;
+}
+/* December — dignified Christmas, evergreen + gold/cream */
+html[data-month="12"] {
+  --season-bg: #e4e4d6;
+  --season-wash: #f4efe0;
+  --season-paper: #fbf8ee;
+  --season-paper-edge: #d4c9a8;
+  --season-accent: #2d5a45;
+  --season-accent-soft: #e6eee7;
+}
+
+.topbar {
+  background: var(--slate);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 22px;
+  flex-wrap: wrap;
+  border-bottom: 4px solid var(--season-accent);
+}
+.topbar-title { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.logo-white {
+  height: 42px;
+  width: auto;
+  display: block;
+  flex: 0 0 auto;
+}
+.topbar-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(255,255,255,0.28);
+  flex: 0 0 auto;
+}
+.values-line {
+  margin: 2px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.72);
+  font-weight: 600;
+}
+.print-values {
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin-top: 6px;
+}
+.topbar h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.community-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.22);
+  color: var(--white);
+  border-radius: 12px;
+  padding: 10px 16px;
+  min-height: 56px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  min-width: min(420px, 100%);
+  max-width: 560px;
+  position: relative;
+}
+.community-btn-kicker {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(247, 241, 221, 0.85);
+}
+.community-btn-name {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 22px;
+  line-height: 1.15;
+  padding-right: 52px;
+}
+.community-btn .brand-pill {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: var(--accent);
+  color: var(--white);
+}
+.brand-pill.SBS { background: var(--cream); color: var(--slate); }
+.brand-pill.TMC { background: #e8d5ef; color: var(--cat-spiritual); }
+
+.monthbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 22px 8px;
+  flex-wrap: wrap;
+}
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.month-nav h2 {
+  margin: 0;
+  min-width: 240px;
+  text-align: center;
+  font-size: 32px;
+  color: var(--slate);
+}
+.nav-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--slate);
+  background: var(--white);
+  color: var(--slate);
+  font-size: 28px;
+  line-height: 1;
+}
+.month-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.btn {
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--slate);
+  background: var(--white);
+  color: var(--slate);
+  font-weight: 600;
+}
+.btn-primary, .btn-teal { background: var(--slate); color: var(--white); border-color: var(--slate); }
+.btn-accent, .btn-gold { background: var(--accent); color: var(--white); border-color: var(--accent-deep); }
+.btn-danger { border-color: var(--danger); color: var(--danger); }
+.btn-small { min-height: 40px; padding: 6px 10px; font-size: 15px; }
+
+.chipbar { padding: 4px 22px 10px; }
+.chipbar-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.chips, .quick-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.chip-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.chip-group-label {
+  flex: 0 0 78px;
+  padding-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cat, var(--muted));
+}
+.chip-group-items {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip-group .chip {
+  min-height: 34px;
+  padding: 5px 12px;
+  font-size: 14px;
+  border-color: var(--cat, var(--rule));
+  background: var(--cat-bg, var(--white));
+}
+.quick-mini .chip-group-label { flex-basis: 70px; padding-top: 7px; font-size: 10px; }
+.quick-mini .chip { min-height: 32px; padding: 4px 10px; font-size: 13px; }
+@media (max-width: 640px) {
+  .chip-group { flex-direction: column; gap: 4px; }
+  .chip-group-label { flex-basis: auto; padding-top: 2px; }
+}
+.chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--rule);
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+}
+.chip[aria-pressed="true"], .chip.active {
+  border-color: var(--slate);
+  background: #e4eaf1;
+  box-shadow: inset 0 0 0 2px var(--slate);
+}
+
+.stage { padding: 6px 18px 40px; }
+.paper {
+  background: var(--season-paper);
+  border: 1px solid var(--season-paper-edge);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 18px 18px 14px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+}
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(90deg, var(--slate) 0 42%, var(--mid-tone) 58%, var(--accent) 100%);
+  pointer-events: none;
+}
+.print-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  border-bottom: 3px solid var(--slate);
+  box-shadow: 0 4px 0 var(--season-accent);
+  padding: 8px 0 12px;
+  margin-bottom: 0;
+}
+.logo-color {
+  height: 44px;
+  width: auto;
+  display: block;
+  margin-bottom: 8px;
+}
+.print-community {
+  margin: 0;
+  font-size: 28px;
+  color: var(--slate);
+  line-height: 1.1;
+}
+.print-label {
+  margin: 0;
+  text-align: right;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--slate-mid);
+}
+.print-month {
+  margin: 0;
+  text-align: right;
+  font-size: 26px;
+  color: var(--ink);
+}
+
+.weekday-row, .cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.weekday-row {
+  background: var(--slate);
+  color: var(--white);
+  margin-top: 12px;
+}
+.weekday-row span {
+  text-align: center;
+  padding: 8px 4px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.cal-grid {
+  border-left: 1px solid var(--rule);
+  border-top: 1px solid var(--rule);
+  min-height: 640px;
+}
+.day {
+  min-height: 128px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: var(--season-paper);
+  padding: 6px 6px 8px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.day.outside { background: var(--season-wash); }
+.day.today .num {
+  background: var(--slate);
+  color: var(--white);
+}
+.day.selected {
+  box-shadow: inset 0 0 0 3px var(--accent);
+  background: var(--season-accent-soft);
+}
+.day .num {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 22px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--slate);
+  flex: 0 0 auto;
+}
+.day.holiday .num { color: var(--accent-deep); }
+.holiday-flag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+.day-note-flag {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--ink);
+  background: var(--season-accent-soft);
+  border-radius: 3px;
+  padding: 3px 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.event {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-left: 5px solid var(--cat, var(--slate));
+  background: var(--cat-bg, #e4eaf1);
+  border-radius: 3px;
+  padding: 3px 6px;
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.event .t { font-weight: 700; margin-right: 4px; }
+.event .loc { display: block; font-size: 11px; color: var(--muted); }
+
+.cat-spiritual { --cat: var(--cat-spiritual); --cat-bg: #ece7f3; }
+.cat-physical { --cat: var(--cat-physical); --cat-bg: #e3ece8; }
+.cat-social { --cat: var(--cat-social); --cat-bg: #f8e8dc; }
+.cat-cognitive { --cat: var(--cat-cognitive); --cat-bg: #e4eaf1; }
+.cat-outing { --cat: var(--cat-outing); --cat-bg: #e7efdc; }
+.cat-special { --cat: var(--cat-special); --cat-bg: #fde8e1; }
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  margin: 18px 0 8px;
+}
+
+.print-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 2px solid var(--season-accent);
+  font-size: 13px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.print-foot p { margin: 0; }
+.print-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.swatch {
+  width: 14px;
+  height: 10px;
+  border-left: 5px solid var(--cat);
+  background: var(--cat-bg);
+}
+
+/* Modals */
+.modal {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: calc(100vw - 24px);
+}
+.modal::backdrop { background: rgba(12, 59, 96, 0.45); }
+.modal-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 18px 20px 20px;
+  width: min(560px, 100%);
+  box-shadow: var(--shadow);
+  border-top: 6px solid var(--slate);
+}
+.community-card { width: min(640px, 100%); }
+.day-card {
+  width: min(640px, 100%);
+  max-height: min(92vh, 900px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 12px;
+}
+.day-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  padding-bottom: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+.modal-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex: 0 0 auto;
+}
+.modal-card h2 { margin: 0; font-size: 28px; color: var(--slate); }
+.icon-x {
+  width: 44px; height: 44px;
+  border: 0; background: transparent;
+  font-size: 32px; color: var(--muted); line-height: 1;
+}
+label { display: block; font-weight: 600; margin: 10px 0; font-size: 15px; }
+label input, label select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--rule);
+  border-radius: 10px;
+  background: var(--cream-soft);
+}
+textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.4;
+}
+.opt { font-weight: 400; color: var(--muted); }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.check {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 600; min-height: 44px;
+}
+.check input { width: 22px; height: 22px; margin: 0; accent-color: var(--slate); }
+.modal-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.modal-actions.stack { flex-direction: column; }
+.modal-actions.stack .btn { width: 100%; }
+
+.field-hint {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.chip-kicker {
+  margin: 12px 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.community-list {
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  margin: 10px 0 16px;
+}
+.community-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--white);
+  text-align: left;
+  min-height: 52px;
+}
+.community-row:last-child { border-bottom: 0; }
+.community-group {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 7px 12px 6px;
+  background: #eef1f4;
+  border-bottom: 1px solid var(--rule);
+  border-top: 1px solid var(--rule);
+  color: var(--slate-mid);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.community-group:first-child { border-top: 0; }
+.community-row.active { background: #e4eaf1; }
+.community-row .meta { margin-left: auto; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.add-box {
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.add-box h3 { margin: 0 0 6px; color: var(--slate); font-size: 20px; }
+
+.day-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.day-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border-left: 6px solid var(--cat);
+  background: var(--cat-bg);
+}
+.day-item h3 { margin: 0; font-size: 18px; font-family: inherit; }
+.day-item p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.day-item-actions { display: flex; gap: 6px; }
+.activity-fields, .day-note-fields {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 10px 12px 14px;
+  margin: 0 0 14px;
+}
+.activity-fields legend, .day-note-fields legend {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 20px;
+  color: var(--slate);
+  padding: 0 6px;
+}
+.day-note-fields {
+  background: var(--season-accent-soft);
+  border-color: var(--season-accent);
+}
+
+.pin-card { text-align: center; width: min(360px, 100%); }
+.pin-for { margin: 0; color: var(--muted); }
+.pin-dots {
+  font-size: 36px;
+  letter-spacing: 0.3em;
+  margin: 8px 0 4px;
+  color: var(--slate);
+}
+.pin-error { color: var(--danger); font-weight: 700; }
+.pin-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.pin-pad button {
+  min-height: 56px;
+  font-size: 22px;
+  font-weight: 700;
+  border-radius: 10px;
+  border: 1.5px solid var(--rule);
+  background: var(--cream-soft);
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--slate-deep);
+  color: var(--white);
+  padding: 12px 18px;
+  border-radius: 999px;
+  z-index: 80;
+  box-shadow: var(--shadow);
+  max-width: min(520px, calc(100vw - 24px));
+  text-align: center;
+}
+
+.settings-link {
+  background: none;
+  border: 0;
+  color: var(--slate);
+  text-decoration: underline;
+  min-height: 44px;
+  padding: 8px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .topbar, .monthbar, .chipbar { padding-left: 12px; padding-right: 12px; }
+  .community-btn { min-width: 100%; }
+  .month-nav h2 { min-width: 180px; font-size: 26px; }
+  .cal-grid { min-height: 0; }
+  .day { min-height: 108px; }
+  .event { font-size: 12px; }
+  .row-2 { grid-template-columns: 1fr; }
+  .print-community { font-size: 24px; }
+  .logo-white { height: 34px; }
+  .values-line { display: none; }
+  .print-values { display: block; }
+}
+
+@media (max-width: 640px) {
+  .stage { padding: 4px 6px 24px; overflow-x: auto; }
+  .paper { min-width: 720px; }
+  .event .loc { display: none; }
+  .topbar-divider { display: none; }
+}
+
+/* Compact layout used while capturing the A4 PDF */
+html[data-pdf="1"] body { background: var(--season-bg); }
+html[data-pdf="1"] .paper {
+  box-shadow: none;
+  max-width: none;
+  width: 1100px;
+}
+html[data-pdf="1"] .day { min-height: 0; }
+html[data-pdf="1"] .event { font-size: 11px; padding: 2px 5px; }
+html[data-pdf="1"] .day-note-flag { -webkit-line-clamp: 4; font-size: 11px; }
+html[data-pdf="1"] .empty-state { display: none; }
+
+/* ---- Print / Save as PDF fallback: one month, one A4 landscape page ---- */
+@page { size: A4 landscape; margin: 8mm; }
+
+@media print {
+  html, body {
+    background: white !important;
+    margin: 0;
+    padding: 0;
+    color: #111;
+  }
+  .no-print, .no-print * { display: none !important; }
+  .stage { padding: 0; }
+  .paper {
+    box-shadow: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    max-width: none;
+    width: 100%;
+    background: var(--season-paper) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .paper::before { display: none; }
+  .print-head {
+    border-bottom: 3pt solid #3E5566;
+    box-shadow: 0 3pt 0 var(--season-accent);
+    padding-bottom: 4pt;
+    margin-bottom: 2pt;
+  }
+  .logo-color { height: 28pt; margin-bottom: 4pt; }
+  .print-community { font-size: 18pt; }
+  .print-label { font-size: 12pt; }
+  .print-month { font-size: 14pt; }
+  .print-values { font-size: 7pt; }
+  .weekday-row {
+    background: #3E5566 !important;
+    color: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    margin-top: 4pt;
+  }
+  .weekday-row span { font-size: 8pt; padding: 3pt 0; }
+  .cal-grid {
+    min-height: 0;
+    height: auto;
+  }
+  .day {
+    min-height: 0;
+    height: auto;
+    padding: 2pt 3pt;
+    break-inside: avoid;
+    background: var(--season-paper) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .day.outside { background: #f3f0ea !important; }
+  .day .num { font-size: 11pt; width: 14pt; height: 14pt; }
+  .event {
+    font-size: 7.5pt;
+    padding: 1pt 3pt;
+    border-left-width: 3.5pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background: var(--cat-bg) !important;
+  }
+  .event .loc { display: none; }
+  .day-note-flag {
+    font-size: 7pt;
+    -webkit-line-clamp: 4;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-foot {
+    font-size: 8pt;
+    color: #333;
+    border-top: 2pt solid var(--season-accent);
+    margin-top: 4pt;
+  }
+  .holiday-flag { font-size: 6.5pt; }
+
+  /* Grayscale-safe patterns on top of color fills */
+  .cat-spiritual { background-image: repeating-linear-gradient(90deg, transparent, transparent 4pt, rgba(0,0,0,.08) 4pt, rgba(0,0,0,.08) 5pt); }
+  .cat-physical { background-image: repeating-linear-gradient(135deg, transparent, transparent 3pt, rgba(0,0,0,.1) 3pt, rgba(0,0,0,.1) 4.5pt); }
+  .cat-social { background-image: radial-gradient(#000 0.55pt, transparent 0.65pt); background-size: 5pt 5pt; }
+  .cat-cognitive { background-image: repeating-linear-gradient(0deg, transparent, transparent 3.5pt, rgba(0,0,0,.1) 3.5pt, rgba(0,0,0,.1) 4.5pt); }
+  .cat-outing { box-shadow: inset 0 0 0 1.2pt #527267; }
+  .cat-special { box-shadow: inset 0 0 0 2pt #C0703F; }
+
+  button.day {
+    appearance: none;
+    -webkit-appearance: none;
+    color: #111;
+  }
+}
+
+/* De-branded: no logos, values line, or brand pills */
+.logo-white, .logo-color, .values-line, .print-values, .brand-pill, .topbar-divider { display: none !important; }
+
+</style>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar no-print">
+      <div class="topbar-title">
+        <div>
+          <h1>Activity Calendar</h1>
+        </div>
+      </div>
+      <button type="button" class="community-btn" id="communityBtn" aria-haspopup="dialog">
+        <span class="community-btn-kicker">Community</span>
+        <span class="community-btn-name" id="communityName">Choose a community</span>
+      </button>
+    </header>
+
+    <div class="monthbar no-print">
+      <div class="month-nav">
+        <button type="button" class="nav-btn" id="prevMonth" aria-label="Previous month">‹</button>
+        <h2 id="monthTitle">September 2026</h2>
+        <button type="button" class="nav-btn" id="nextMonth" aria-label="Next month">›</button>
+      </div>
+      <div class="month-actions">
+        <button type="button" class="btn" id="copyMonthBtn">Copy last month</button>
+        <button type="button" class="btn btn-accent" id="pdfBtn">Download PDF</button>
+        <button type="button" class="btn" id="importBtn">Import</button>
+        <button type="button" class="btn" id="backupBtn">Download backup</button>
+        <button type="button" class="btn" id="settingsBtn">Community settings</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+    </div>
+
+    <div class="chipbar no-print" id="chipBar" hidden>
+      <p class="chipbar-label" id="chipHint">Shortcuts — tap a chip, then a day. Or open a day to type your own.</p>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <main class="stage">
+      <section class="paper" id="paper">
+        <header class="print-head">
+          <div class="print-head-left">
+            <h2 class="print-community" id="printCommunity">Community</h2>
+          </div>
+          <div class="print-head-right">
+            <p class="print-label">Activity Calendar</p>
+            <p class="print-month" id="printMonth">September 2026</p>
+          </div>
+        </header>
+
+        <div class="weekday-row" id="weekdayRow"></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <p class="empty-state no-print" id="emptyState" hidden>No activities yet. Tap a day or Copy last month.</p>
+
+        <footer class="print-foot">
+          <p>Schedule subject to change.</p>
+          <div class="print-legend" id="printLegend"></div>
+          <p>&nbsp;</p>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- Community picker -->
+  <dialog class="modal no-print" id="communityModal">
+    <form method="dialog" class="modal-card community-card" id="communityForm">
+      <header>
+        <h2>Choose a community</h2>
+        <button type="submit" class="icon-x" aria-label="Close">×</button>
+      </header>
+      <input type="search" id="communitySearch" placeholder="Search community or city" autocomplete="off">
+      <div class="community-list" id="communityList"></div>
+      <div class="add-box">
+        <h3>Add community</h3>
+        <label>Name
+          <input type="text" id="newName" placeholder="Community name (e.g. Ames)" maxlength="80">
+        </label>
+        <div class="row-2">
+          <input type="hidden" id="newBrand" value="">
+          <label>Optional PIN
+            <input type="password" id="newPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4 digits">
+          </label>
+        </div>
+        <button type="button" class="btn btn-primary" id="addCommunityBtn">Add community</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Rename / PIN -->
+  <dialog class="modal no-print" id="editCommunityModal">
+    <form method="dialog" class="modal-card" id="editCommunityForm">
+      <header>
+        <h2>Community settings</h2>
+        <button type="submit" class="icon-x" aria-label="Close">×</button>
+      </header>
+      <label>Name
+        <input type="text" id="editName" maxlength="80">
+      </label>
+      <div class="row-2">
+        <input type="hidden" id="editBrand" value="">
+        <label>Optional PIN
+          <input type="password" id="editPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Leave blank for none">
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="saveCommunityBtn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- PIN pad -->
+  <dialog class="modal no-print" id="pinModal">
+    <form method="dialog" class="modal-card pin-card">
+      <header>
+        <h2>Enter PIN</h2>
+        <button type="submit" class="icon-x" aria-label="Close">×</button>
+      </header>
+      <p class="pin-for" id="pinFor"></p>
+      <p class="pin-dots" id="pinDots" aria-live="polite">••••</p>
+      <p class="pin-error" id="pinError" hidden>That PIN doesn’t match.</p>
+      <div class="pin-pad" id="pinPad"></div>
+    </form>
+  </dialog>
+
+  <!-- Day editor -->
+  <dialog class="modal no-print" id="dayModal">
+    <form method="dialog" class="modal-card day-card" id="dayForm">
+      <header>
+        <h2 id="dayModalTitle">Tuesday, September 1</h2>
+        <button type="submit" class="icon-x" aria-label="Close">×</button>
+      </header>
+      <div class="day-scroll">
+        <div class="day-list" id="dayList"></div>
+        <fieldset class="activity-fields">
+          <legend id="formLegend">Type your own activity</legend>
+          <p class="field-hint">Typing is first-class. Chips below are shortcuts that fill the form.</p>
+          <label>Title
+            <input type="text" id="actTitle" maxlength="80" placeholder="Type an activity — Bingo, Birthday cake, Scenic drive…">
+          </label>
+          <div class="row-2">
+            <label>Start time
+              <input type="time" id="actTime">
+            </label>
+            <label>Category
+              <select id="actCategory"></select>
+            </label>
+          </div>
+          <label>Location <span class="opt">(optional)</span>
+            <input type="text" id="actLocation" maxlength="60" placeholder="Dining Room">
+          </label>
+          <label>Activity note <span class="opt">(optional)</span>
+            <input type="text" id="actNote" maxlength="120" placeholder="All residents welcome">
+          </label>
+          <p class="chip-kicker">Shortcuts</p>
+          <div class="quick-mini" id="modalChips"></div>
+          <label class="check" id="repeatLabel">
+            <input type="checkbox" id="actRepeat">
+            <span id="repeatText">Repeat every Tuesday this month</span>
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="saveActivityBtn">Save activity</button>
+            <button type="button" class="btn" id="cancelEditBtn" hidden>Cancel edit</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="day-note-fields">
+          <legend>Note for this day only</legend>
+          <p class="field-hint">Not an activity — a detail particular to this date. Empty days can still have a note.</p>
+          <label class="sr-only" for="dayNote">Note for this day only</label>
+          <textarea id="dayNote" rows="3" maxlength="240" placeholder="Family picnic 2–4, courtyard, weather permitting"></textarea>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="saveDayNoteBtn">Save note</button>
+          </div>
+        </fieldset>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirm -->
+  <dialog class="modal no-print" id="confirmModal">
+    <form method="dialog" class="modal-card confirm-card">
+      <header>
+        <h2 id="confirmTitle">Please confirm</h2>
+        <button type="submit" class="icon-x" aria-label="Close">×</button>
+      </header>
+      <p id="confirmBody"></p>
+      <div class="modal-actions">
+        <button type="submit" class="btn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmOk">Copy month</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast no-print" id="toast" hidden></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
+  <script>
+/* Activity Calendar — static, localStorage only */
+(function () {
+  "use strict";
+
+  const STORAGE = "accura-activity-cal-v1";
+  const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const WEEKDAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const SEASON_BY_MONTH = {
+    0: "winter", 1: "winter", 2: "spring", 3: "spring", 4: "spring",
+    5: "summer", 6: "summer", 7: "summer", 8: "fall", 9: "fall", 10: "fall", 11: "winter"
+  };
+
+  const CATEGORIES = [
+    { id: "spiritual", label: "Spiritual" },
+    { id: "physical", label: "Physical" },
+    { id: "social", label: "Social" },
+    { id: "cognitive", label: "Cognitive" },
+    { id: "outing", label: "Outing" },
+    { id: "special", label: "Special" }
+  ];
+
+  const CHIPS = [
+    { title: "Church/Devotions", time: "09:30", category: "spiritual", location: "Chapel" },
+    { title: "Church Service", time: "10:00", category: "spiritual", location: "Chapel" },
+    { title: "Rosary", time: "13:00", category: "spiritual", location: "Chapel" },
+    { title: "Bible Study", time: "10:30", category: "spiritual", location: "Chapel" },
+    { title: "Hymn Sing", time: "14:00", category: "spiritual", location: "Chapel" },
+    { title: "Exercise", time: "09:30", category: "physical", location: "Activity Room" },
+    { title: "Manicures", time: "10:30", category: "physical", location: "Beauty Shop" },
+    { title: "Balloon Toss", time: "14:00", category: "physical", location: "Activity Room" },
+    { title: "Chair Exercise", time: "09:30", category: "physical", location: "Activity Room" },
+    { title: "Chair Yoga", time: "10:00", category: "physical", location: "Activity Room" },
+    { title: "Balance Class", time: "10:30", category: "physical", location: "Activity Room" },
+    { title: "Walking Club", time: "10:00", category: "physical", location: "Hallways" },
+    { title: "Stretch & Tone", time: "09:30", category: "physical", location: "Activity Room" },
+    { title: "Tai Chi", time: "10:00", category: "physical", location: "Activity Room" },
+    { title: "Bowling (Wii)", time: "14:00", category: "physical", location: "Activity Room" },
+    { title: "Balloon Volleyball", time: "14:00", category: "physical", location: "Activity Room" },
+    { title: "Spa Day", time: "10:00", category: "physical", location: "Beauty Shop" },
+    { title: "Music", time: "18:30", category: "social", location: "Activity Room" },
+    { title: "Movie", time: "18:30", category: "social", location: "Activity Room" },
+    { title: "Ice Cream Social", time: "14:00", category: "social", location: "Dining Room" },
+    { title: "Happy Hour", time: "15:00", category: "social", location: "Dining Room" },
+    { title: "Resident Council", time: "10:30", category: "social", location: "Activity Room" },
+    { title: "Afternoon Social", time: "15:00", category: "social", location: "Dining Room" },
+    { title: "Morning Coffee & News", time: "08:30", category: "social", location: "Dining Room" },
+    { title: "Cards", time: "14:00", category: "social", location: "Activity Room" },
+    { title: "Dominoes", time: "14:00", category: "social", location: "Activity Room" },
+    { title: "Pinochle/Euchre", time: "14:00", category: "social", location: "Activity Room" },
+    { title: "Board Games", time: "14:00", category: "social", location: "Activity Room" },
+    { title: "Painting", time: "14:00", category: "social", location: "Activity Room" },
+    { title: "Coloring", time: "14:00", category: "social", location: "Activity Room" },
+    { title: "Knitting & Crochet", time: "14:00", category: "social", location: "Lounge" },
+    { title: "Gardening Club", time: "10:30", category: "social", location: "Activity Room" },
+    { title: "Baking Club", time: "10:00", category: "social", location: "Kitchen" },
+    { title: "Cooking Demo", time: "14:00", category: "social", location: "Dining Room" },
+    { title: "Live Entertainment", time: "14:00", category: "social", location: "Activity Room" },
+    { title: "Music Therapy", time: "10:30", category: "social", location: "Activity Room" },
+    { title: "Pet Visit", time: "14:00", category: "social", location: "Activity Room" },
+    { title: "Library Cart", time: "10:00", category: "social", location: "Hallways" },
+    { title: "Sensory Time", time: "10:00", category: "social", location: "Sensory Room" },
+    { title: "Family Night", time: "18:00", category: "social", location: "Activity Room" },
+    { title: "Intergenerational Visit", time: "14:00", category: "social", location: "Activity Room" },
+    { title: "Room Visits (1:1)", time: "10:00", category: "social", location: "Resident Rooms" },
+    { title: "Bingo", time: "14:00", category: "cognitive", location: "Dining Room" },
+    { title: "Arts & Crafts", time: "14:00", category: "cognitive", location: "Activity Room" },
+    { title: "Current Events", time: "10:30", category: "cognitive", location: "Lounge" },
+    { title: "Trivia", time: "14:00", category: "cognitive", location: "Activity Room" },
+    { title: "Word Games", time: "10:30", category: "cognitive", location: "Activity Room" },
+    { title: "Crossword Club", time: "10:30", category: "cognitive", location: "Lounge" },
+    { title: "Puzzles", time: "14:00", category: "cognitive", location: "Activity Room" },
+    { title: "Reminiscing", time: "10:30", category: "cognitive", location: "Lounge" },
+    { title: "Book Club", time: "14:00", category: "cognitive", location: "Lounge" },
+    { title: "Spelling Bee", time: "14:00", category: "cognitive", location: "Activity Room" },
+    { title: "Brain Games", time: "10:30", category: "cognitive", location: "Activity Room" },
+    { title: "Outing", time: "13:00", category: "outing", location: "" },
+    { title: "Scenic Drive", time: "13:00", category: "outing", location: "" },
+    { title: "Shopping Trip", time: "13:00", category: "outing", location: "" },
+    { title: "Outing/Lunch Out", time: "11:30", category: "outing", location: "" },
+    { title: "Birthday", time: "15:00", category: "special", location: "Dining Room" },
+    { title: "Holiday Party", time: "14:00", category: "special", location: "Dining Room" }
+  ];
+
+  // [stable id, display name, city, state]
+  // [stable id, official full name, city, state, previous short label]
+  const SEED_COMMUNITIES = [
+    ["aberdeen-health-rehab", "Aberdeen Health & Rehab", "Aberdeen", "SD", "Aberdeen Health & Rehab"],
+    ["ames", "Accura HealthCare of Ames", "Ames", "IA", "Ames"],
+    ["aurelia", "Accura HealthCare of Aurelia", "Aurelia", "IA", "Aurelia"],
+    ["bancroft", "Accura HealthCare of Bancroft", "Bancroft", "IA", "Bancroft"],
+    ["carlisle", "Accura HealthCare of Carlisle", "Carlisle", "IA", "Carlisle"],
+    ["carroll", "Accura HealthCare of Carroll", "Carroll", "IA", "Carroll"],
+    ["cascade", "Accura HealthCare of Cascade", "Cascade", "IA", "Cascade"],
+    ["cherokee", "Accura HealthCare of Cherokee", "Cherokee", "IA", "Cherokee"],
+    ["creston", "Accura HealthCare of Creston", "Creston", "IA", "Creston"],
+    ["franklin", "Accura HealthCare of Franklin", "Franklin", "NE", "Franklin"],
+    ["fullerton", "Accura HealthCare of Fullerton", "Fullerton", "NE", "Fullerton"],
+    ["hartington", "Accura HealthCare of Hartington", "Hartington", "NE", "Hartington"],
+    ["kenesaw", "Accura HealthCare of Kenesaw", "Kenesaw", "NE", "Kenesaw"],
+    ["knoxville", "Accura HealthCare of Knoxville", "Knoxville", "IA", "Knoxville"],
+    ["lake-city", "Accura HealthCare of Lake City", "Lake City", "IA", "Lake City"],
+    ["le-mars", "Accura HealthCare of Le Mars", "Le Mars", "IA", "Le Mars"],
+    ["marshalltown", "Accura HealthCare of Marshalltown", "Marshalltown", "IA", "Marshalltown"],
+    ["milford", "Accura HealthCare of Milford", "Milford", "IA", "Milford"],
+    ["muscatine", "Accura HealthCare of Muscatine", "Muscatine", "IA", "Muscatine"],
+    ["neligh", "Accura HealthCare of Neligh", "Neligh", "NE", "Neligh"],
+    ["new-hampton", "Accura HealthCare of New Hampton", "New Hampton", "IA", "New Hampton"],
+    ["newton", "Accura HealthCare of Newton", "Newton", "IA", "Newton"],
+    ["north-platte", "Accura HealthCare of North Platte", "North Platte", "NE", "North Platte"],
+    ["o-neill", "Accura HealthCare of O'Neill", "O'Neill", "NE", "O'Neill"],
+    ["ogden", "Accura HealthCare of Ogden", "Ogden", "IA", "Ogden"],
+    ["onawa", "Accura HealthCare of Onawa", "Onawa", "IA", "Onawa"],
+    ["ottumwa", "Accura HealthCare of Ottumwa", "Ottumwa", "IA", "Ottumwa"],
+    ["pierce", "Accura HealthCare of Pierce", "Pierce", "NE", "Pierce"],
+    ["pleasantville", "Accura HealthCare of Pleasantville", "Pleasantville", "IA", "Pleasantville"],
+    ["pomeroy", "Accura HealthCare of Pomeroy", "Pomeroy", "IA", "Pomeroy"],
+    ["shenandoah", "Accura HealthCare of Shenandoah", "Shenandoah", "IA", "Shenandoah"],
+    ["sioux-city", "Accura HealthCare of Sioux City", "Sioux City", "IA", "Sioux City"],
+    ["south-des-moines", "Accura HealthCare of South Des Moines", "Des Moines", "IA", "South Des Moines"],
+    ["spirit-lake", "Accura HealthCare of Spirit Lake", "Spirit Lake", "IA", "Spirit Lake"],
+    ["stanton", "Accura HealthCare of Stanton", "Stanton", "IA", "Stanton"],
+    ["tekamah", "Accura HealthCare of Tekamah", "Tekamah", "NE", "Tekamah"],
+    ["toledo", "Accura HealthCare of Toledo", "Toledo", "IA", "Toledo"],
+    ["prairie-view-senior-living", "Prairie View Senior Living", "Prairie View", "", "Prairie View Senior Living"],
+    ["sbs-ridgeview-place", "Ridgeview Place Senior Living", "Sauk Rapids", "MN", "Ridgeview Place Senior Living"],
+    ["rotary-senior-living", "Rotary Senior Living", "Eagle Grove", "IA", "Rotary Senior Living"],
+    ["sterling-park-senior-living", "Sterling Park Assisted & Independent Living", "Waite Park", "MN", "Sterling Park Assisted & Independent Living"],
+    ["sbs-bancroft", "Stonebridge Suites of Bancroft", "Bancroft", "IA", "Bancroft Assisted Living"],
+    ["sbs-carlisle", "Stonebridge Suites of Carlisle", "Carlisle", "IA", "Carlisle Assisted & Independent Living"],
+    ["sbs-carroll", "Stonebridge Suites of Carroll", "Carroll", "IA", "Carroll Independent Living"],
+    ["sbs-cherokee", "Stonebridge Suites of Cherokee", "Cherokee", "IA", "Cherokee Assisted Living"],
+    ["sbs-franklin", "Stonebridge Suites of Franklin", "Franklin", "NE", "Franklin Assisted Living"],
+    ["sbs-hartington", "Stonebridge Suites of Hartington", "Hartington", "NE", "Hartington Assisted Living"],
+    ["sbs-le-mars", "Stonebridge Suites of Le Mars", "Le Mars", "IA", "Le Mars Assisted Living"],
+    ["sbs-milford", "Stonebridge Suites of Milford", "Milford", "IA", "Milford Assisted Living"],
+    ["sbs-muscatine", "Stonebridge Suites of Muscatine", "Muscatine", "IA", "Muscatine Independent Living"],
+    ["sbs-north-platte", "Stonebridge Suites of North Platte", "North Platte", "NE", "North Platte Assisted Living"],
+    ["sbs-onawa", "Stonebridge Suites of Onawa", "Onawa", "IA", "Onawa Assisted Living"],
+    ["sbs-pomeroy", "Stonebridge Suites of Pomeroy", "Pomeroy", "IA", "Pomeroy Assisted Living"],
+    ["sbs-rock-rapids", "Stonebridge Suites of Rock Rapids", "Rock Rapids", "IA", "Rock Rapids Assisted Living"],
+    ["faulkton-senior-living", "The Meadows of Faulkton", "Faulkton", "SD", "The Meadows of Faulkton"],
+    ["karlstad-senior-living", "The Meadows of Karlstad", "Karlstad", "MN", "The Meadows of Karlstad"],
+    ["shell-rock-senior-living", "The Meadows of Shell Rock", "Shell Rock", "IA", "The Meadows of Shell Rock"],
+    ["tmc-newton", "Traditions Memory Care of Newton", "Newton", "IA", "Traditions Memory Care of Newton"],
+    ["woodlyn-heights-senior-living", "Woodlyn Heights Senior Living", "", "", "Woodlyn Heights Senior Living"]
+  ];
+
+  let state = { communities: [], currentId: "ames", year: 2026, month: 8 };
+  let pendingChip = null;
+  let selectedISO = null;
+  let editingId = null;
+  let pinBuffer = "";
+  let pinTargetId = null;
+  let pdfBusy = false;
+  let unlocked = new Set(JSON.parse(sessionStorage.getItem("activity-cal-unlocked") || "[]"));
+
+  function slug(name) {
+    return name.toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  function uid(prefix) {
+    return (prefix || "a") + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+  }
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function isoDate(y, m, d) { return y + "-" + pad(m + 1) + "-" + pad(d); }
+  function monthKey(y, m) { return y + "-" + pad(m + 1); }
+  function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+  function firstWeekday(y, m) { return new Date(y, m, 1).getDay(); }
+
+  function formatTime(t) {
+    if (!t) return "";
+    const parts = t.split(":");
+    let h = parseInt(parts[0], 10);
+    const min = parts[1] || "00";
+    const ampm = h >= 12 ? "PM" : "AM";
+    h = ((h + 11) % 12) + 1;
+    return h + ":" + min + " " + ampm;
+  }
+
+  function formatDayLong(iso) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    return WEEKDAYS[dt.getDay()] + ", " + MONTHS[m - 1] + " " + d;
+  }
+
+  function persistUnlock() {
+    sessionStorage.setItem("activity-cal-unlocked", JSON.stringify(Array.from(unlocked)));
+  }
+
+  function currentCommunity() {
+    return state.communities.find(function (c) { return c.id === state.currentId; }) || state.communities[0];
+  }
+
+  function ensureCommunity(c) {
+    if (!c.months) c.months = {};
+    if (!c.dayNotes) c.dayNotes = {};
+    return c;
+  }
+
+  function monthActivities(community, y, m) {
+    ensureCommunity(community);
+    const key = monthKey(y, m);
+    if (!community.months[key]) community.months[key] = [];
+    return community.months[key];
+  }
+
+  function activitiesOn(iso) {
+    const c = currentCommunity();
+    if (!c) return [];
+    return monthActivities(c, state.year, state.month)
+      .filter(function (a) { return a.date === iso; })
+      .sort(function (a, b) { return (a.time || "").localeCompare(b.time || ""); });
+  }
+
+  function noteOn(iso) {
+    const c = currentCommunity();
+    if (!c) return "";
+    ensureCommunity(c);
+    return (c.dayNotes[iso] || "").trim();
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE, JSON.stringify({
+        currentId: state.currentId,
+        year: state.year,
+        month: state.month,
+        communities: state.communities
+      }));
+    } catch (err) {
+      toast("Could not save. Storage may be full.");
+    }
+  }
+
+  function buildAmesSeptember() {
+    const out = [];
+    let n = 1;
+    function add(d, time, title, category, location, note) {
+      out.push({
+        id: "ames-sep-" + pad(n++),
+        date: "2026-09-" + pad(d),
+        time: time,
+        title: title,
+        category: category,
+        location: location || "",
+        note: note || ""
+      });
+    }
+    for (let d = 1; d <= 30; d++) {
+      if (d === 7) {
+        add(7, "10:00", "Labor Day Picnic", "special", "Courtyard",
+          "Holiday gathering with lemonade and patriotic music. Regular programs resume Tuesday.");
+        add(7, "14:00", "Ice Cream Social", "social", "Dining Room", "");
+        add(7, "18:30", "Patriotic Sing-Along", "social", "Activity Room", "");
+        continue;
+      }
+      const dow = new Date(2026, 8, d).getDay();
+      if (dow === 0) {
+        add(d, "09:30", "Sunday Church", "spiritual", "Chapel", "");
+        add(d, "14:30", "Afternoon Social", "social", "Dining Room", "");
+        add(d, "18:30", "Vespers", "spiritual", "Chapel", "");
+      } else if (dow === 1) {
+        add(d, "09:30", "Morning Exercise", "physical", "Activity Room", "");
+        add(d, "10:30", "Current Events", "cognitive", "Lounge", "");
+        add(d, "14:00", "Balloon Toss", "physical", "Activity Room", "");
+        add(d, "18:30", "Evening Devotions", "spiritual", "Chapel", "");
+      } else if (dow === 2) {
+        add(d, "09:30", "Morning Exercise", "physical", "Activity Room", "");
+        add(d, "10:30", "Manicures", "physical", "Beauty Shop", "");
+        add(d, "14:00", "Bingo", "cognitive", "Dining Room", "");
+        add(d, "18:30", "Evening Music", "social", "Activity Room", "");
+      } else if (dow === 3) {
+        add(d, "09:30", "Morning Exercise", "physical", "Activity Room", "");
+        add(d, "10:30", "Bible Study", "spiritual", "Chapel", "");
+        if (d === 16) {
+          add(d, "13:00", "Scenic Drive", "outing", "Campus loop", "Ride through Ames. Weather permitting.");
+        } else {
+          add(d, "14:00", "Arts & Crafts", "cognitive", "Activity Room", "");
+          add(d, "15:30", "Afternoon Social", "social", "Dining Room", "");
+        }
+        add(d, "18:30", "Vespers", "spiritual", "Chapel", "");
+      } else if (dow === 4) {
+        add(d, "09:30", "Morning Exercise", "physical", "Activity Room", "");
+        add(d, "10:30", "Current Events", "cognitive", "Lounge", "");
+        add(d, "14:00", "Bingo", "cognitive", "Dining Room", "");
+        add(d, "18:30", "Movie Night", "social", "Activity Room", "");
+      } else if (dow === 5) {
+        add(d, "09:30", "Morning Exercise", "physical", "Activity Room", "");
+        if (d === 4) add(d, "10:30", "Resident Council", "social", "Activity Room", "Monthly meeting.");
+        add(d, "14:00", "Ice Cream Social", "social", "Dining Room", "");
+        add(d, "15:00", "Happy Hour", "social", "Dining Room", "Sparkling cider.");
+        add(d, "18:30", "Vespers", "spiritual", "Chapel", "");
+      } else if (dow === 6) {
+        add(d, "10:00", "Coffee & Conversation", "social", "Lounge", "");
+        add(d, "14:00", "Saturday Movie", "social", "Activity Room", "");
+        add(d, "18:30", "Hymn Sing", "spiritual", "Chapel", "");
+      }
+    }
+    add(3, "15:00", "Betty's Birthday Cake", "special", "Dining Room", "Join us to wish Betty a happy birthday.");
+    add(11, "15:00", "Harold's Birthday Cake", "special", "Dining Room", "Join us to wish Harold a happy birthday.");
+    add(18, "15:00", "Dorothy's Birthday Cake", "special", "Dining Room", "Join us to wish Dorothy a happy birthday.");
+    add(26, "15:00", "Jim's Birthday Cake", "special", "Dining Room", "Join us to wish Jim a happy birthday.");
+    return out;
+  }
+
+  function makeCommunity(name, brand, city, stateCode, pin, id) {
+    const c = {
+      id: id || slug(name),
+      name: name,
+      brand: brand || "",
+      city: city || "",
+      state: stateCode || "",
+      pin: pin || "",
+      months: {},
+      dayNotes: {}
+    };
+    if (c.id === "ames") {
+      c.months["2026-09"] = buildAmesSeptember();
+      c.dayNotes["2026-09-07"] = "Family picnic 2–4, courtyard, weather permitting.";
+      c.dayNotes["2026-09-16"] = "Scenic drive after lunch. Dress for the weather.";
+    }
+    return c;
+  }
+
+  function seedCommunities() {
+    return SEED_COMMUNITIES.map(function (row) {
+      return makeCommunity(row[1], "", row[2], row[3], "", row[0]);
+    });
+  }
+
+  // Bring saved data up to date: official full names, add any missing seed communities.
+  function migrateCommunities() {
+    const byId = {};
+    state.communities.forEach(function (c) { byId[c.id] = c; });
+    SEED_COMMUNITIES.forEach(function (row) {
+      const cur = byId[row[0]];
+      if (!cur) {
+        state.communities.push(makeCommunity(row[1], "", row[2], row[3], "", row[0]));
+        return;
+      }
+      // Rename only when the saved name is a default (short label, legacy default, or "... Senior Living" placeholder).
+      const n = (cur.name || "").toLowerCase();
+      if (!n || n === row[4].toLowerCase() || / of /.test(n) && n.split(" of ").pop() === row[2].toLowerCase() ||
+          / senior living$/.test(n)) cur.name = row[1];
+      if (!cur.city) cur.city = row[2];
+      if (!cur.state) cur.state = row[3];
+    });
+    state.communities.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    save();
+  }
+
+  function load() {
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(STORAGE) || "null"); } catch (e) { raw = null; }
+    if (!raw || !Array.isArray(raw.communities) || !raw.communities.length) {
+      state.communities = seedCommunities();
+      state.currentId = "ames";
+      state.year = 2026;
+      state.month = 8;
+      save();
+      return;
+    }
+    state.communities = raw.communities.map(ensureCommunity);
+    // Restore the saved selection before migrateCommunities() saves, so reopening keeps the same community.
+    state.currentId = raw.currentId || "ames";
+    migrateCommunities();
+    state.year = typeof raw.year === "number" ? raw.year : 2026;
+    state.month = typeof raw.month === "number" ? raw.month : 8;
+    if (!state.communities.some(function (c) { return c.id === state.currentId; })) {
+      state.currentId = state.communities[0].id;
+    }
+  }
+
+  function toast(msg, ms) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.hidden = true; }, ms || 2800);
+  }
+
+  function $(id) { return document.getElementById(id); }
+
+  function applySeason() {
+    const html = document.documentElement;
+    html.setAttribute("data-month", String(state.month + 1));
+    html.setAttribute("data-season", SEASON_BY_MONTH[state.month] || "fall");
+  }
+
+  // Shortcuts, grouped by category (top chip bar + day panel). Chip indexes stay tied to CHIPS.
+  function fillChipContainer(wrap, onPick, pressedIndex) {
+    wrap.innerHTML = "";
+    CATEGORIES.forEach(function (cat) {
+      const items = [];
+      CHIPS.forEach(function (chip, i) { if (chip.category === cat.id) items.push([chip, i]); });
+      if (!items.length) return;
+      const group = document.createElement("div");
+      group.className = "chip-group cat-" + cat.id;
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", cat.label + " shortcuts");
+      const label = document.createElement("span");
+      label.className = "chip-group-label";
+      label.textContent = cat.label;
+      group.appendChild(label);
+      const list = document.createElement("div");
+      list.className = "chip-group-items";
+      items.forEach(function (pair) {
+        const chip = pair[0], i = pair[1];
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip cat-" + chip.category;
+        b.textContent = chip.title;
+        if (pressedIndex !== undefined) b.setAttribute("aria-pressed", pressedIndex === i ? "true" : "false");
+        b.addEventListener("click", function () { onPick(chip, i); });
+        list.appendChild(b);
+      });
+      group.appendChild(list);
+      wrap.appendChild(group);
+    });
+  }
+
+  function renderChips() {
+    fillChipContainer($("chips"), function (chip, i) {
+      pendingChip = pendingChip === i ? null : i;
+      $("chipHint").textContent = pendingChip === null
+        ? "Shortcuts — tap a chip, then a day. Or open a day to type your own."
+        : "Adding “" + chip.title + "” — tap a day";
+      renderChips();
+    }, pendingChip);
+    fillChipContainer($("modalChips"), function (chip) {
+      $("actTitle").value = chip.title;
+      $("actTime").value = chip.time;
+      $("actCategory").value = chip.category;
+      $("actLocation").value = chip.location || "";
+      $("actTitle").focus();
+    });
+  }
+
+  function renderLegend() {
+    const el = $("printLegend");
+    el.innerHTML = CATEGORIES.map(function (c) {
+      return '<span class="legend-item"><span class="swatch cat-' + c.id + '"></span>' + c.id.charAt(0).toUpperCase() + c.id.slice(1) + "</span>";
+    }).join("");
+  }
+
+  function renderCommunityButton() {
+    const c = currentCommunity();
+    $("communityName").textContent = c ? c.name : "Choose a community";
+    $("printCommunity").textContent = c ? c.name : "Community";
+    $("chipBar").hidden = !c;
+  }
+
+  function renderMonthChrome() {
+    const title = MONTHS[state.month] + " " + state.year;
+    $("monthTitle").textContent = title;
+    $("printMonth").textContent = title;
+    applySeason();
+  }
+
+  function holidayName(iso) {
+    if (iso === "2026-09-07") return "Labor Day";
+    const parts = iso.split("-").map(Number);
+    if (parts[1] === 1 && parts[2] === 1) return "New Year's Day";
+    if (parts[1] === 2 && parts[2] === 14) return "Valentine's Day";
+    if (parts[1] === 7 && parts[2] === 4) return "Independence Day";
+    if (parts[1] === 11 && parts[2] === 11) return "Veterans Day";
+    if (parts[1] === 12 && parts[2] === 25) return "Christmas";
+    if (parts[1] === 12 && parts[2] === 31) return "New Year's Eve";
+    return "";
+  }
+
+  function renderGrid() {
+    const grid = $("calGrid");
+    const week = $("weekdayRow");
+    week.innerHTML = WEEKDAYS_SHORT.map(function (d) { return "<span>" + d + "</span>"; }).join("");
+    grid.innerHTML = "";
+    const start = firstWeekday(state.year, state.month);
+    const count = daysInMonth(state.year, state.month);
+    const cells = start + count;
+    const rows = Math.ceil(cells / 7);
+    const today = new Date();
+    const todayISO = isoDate(today.getFullYear(), today.getMonth(), today.getDate());
+    let totalActs = 0;
+    let totalNotes = 0;
+
+    for (let i = 0; i < rows * 7; i++) {
+      const dayNum = i - start + 1;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "day";
+      if (dayNum < 1 || dayNum > count) {
+        btn.classList.add("outside");
+        btn.disabled = true;
+        btn.setAttribute("aria-hidden", "true");
+        grid.appendChild(btn);
+        continue;
+      }
+      const iso = isoDate(state.year, state.month, dayNum);
+      const acts = activitiesOn(iso);
+      const note = noteOn(iso);
+      totalActs += acts.length;
+      if (note) totalNotes++;
+      if (iso === todayISO) btn.classList.add("today");
+      if (iso === selectedISO) btn.classList.add("selected");
+      const hol = holidayName(iso);
+      if (hol) btn.classList.add("holiday");
+      const num = document.createElement("span");
+      num.className = "num";
+      num.textContent = String(dayNum);
+      btn.appendChild(num);
+      if (hol) {
+        const h = document.createElement("span");
+        h.className = "holiday-flag";
+        h.textContent = hol;
+        btn.appendChild(h);
+      }
+      if (note) {
+        const n = document.createElement("span");
+        n.className = "day-note-flag";
+        n.textContent = note;
+        btn.appendChild(n);
+      }
+      acts.forEach(function (a) {
+        const ev = document.createElement("span");
+        ev.className = "event cat-" + (a.category || "social");
+        ev.innerHTML = '<span class="t">' + escapeHtml(formatTime(a.time)) + "</span> " +
+          escapeHtml(a.title);
+        btn.appendChild(ev);
+      });
+      btn.addEventListener("click", function () { onDayTap(iso); });
+      const bits = [formatDayLong(iso), acts.length + " activities"];
+      if (note) bits.push("day note");
+      btn.setAttribute("aria-label", bits.join(", "));
+      grid.appendChild(btn);
+    }
+    $("emptyState").hidden = totalActs > 0 || totalNotes > 0;
+  }
+
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, function (ch) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+    });
+  }
+
+  function render() {
+    renderCommunityButton();
+    renderMonthChrome();
+    renderGrid();
+  }
+
+  function onDayTap(iso) {
+    selectedISO = iso;
+    if (pendingChip !== null) {
+      const chip = CHIPS[pendingChip];
+      addActivity(iso, {
+        time: chip.time,
+        title: chip.title,
+        category: chip.category,
+        location: chip.location || "",
+        note: ""
+      }, false);
+      pendingChip = null;
+      $("chipHint").textContent = "Shortcuts — tap a chip, then a day. Or open a day to type your own.";
+      renderChips();
+      render();
+      toast("Added " + chip.title);
+      return;
+    }
+    openDayModal(iso);
+  }
+
+  function fillCategorySelect() {
+    const sel = $("actCategory");
+    sel.innerHTML = CATEGORIES.map(function (c) {
+      return '<option value="' + c.id + '">' + c.label + "</option>";
+    }).join("");
+  }
+
+  function resetActivityForm() {
+    editingId = null;
+    $("formLegend").textContent = "Type your own activity";
+    $("actTime").value = "14:00";
+    $("actTitle").value = "";
+    $("actLocation").value = "";
+    $("actNote").value = "";
+    $("actCategory").value = "social";
+    $("actRepeat").checked = false;
+    $("cancelEditBtn").hidden = true;
+    $("repeatLabel").hidden = false;
+  }
+
+  function openDayModal(iso) {
+    selectedISO = iso;
+    $("dayModalTitle").textContent = formatDayLong(iso);
+    const [y, m, d] = iso.split("-").map(Number);
+    const dow = new Date(y, m - 1, d).getDay();
+    $("repeatText").textContent = "Repeat every " + WEEKDAYS[dow] + " this month";
+    resetActivityForm();
+    $("dayNote").value = noteOn(iso);
+    renderDayList();
+    $("dayModal").showModal();
+    render();
+    const scroll = document.querySelector(".day-scroll");
+    if (scroll) scroll.scrollTop = 0;
+  }
+
+  function renderDayList() {
+    const list = $("dayList");
+    const acts = activitiesOn(selectedISO);
+    if (!acts.length) {
+      list.innerHTML = '<p class="empty-state" style="margin:8px 0">No activities yet. Type a title below, or tap a shortcut.</p>';
+      return;
+    }
+    list.innerHTML = "";
+    acts.forEach(function (a) {
+      const row = document.createElement("div");
+      row.className = "day-item cat-" + (a.category || "social");
+      const left = document.createElement("div");
+      left.innerHTML = "<h3>" + escapeHtml(formatTime(a.time) + "  " + a.title) + "</h3>" +
+        "<p>" + escapeHtml([a.location, a.note].filter(Boolean).join(" · ")) + "</p>";
+      const actions = document.createElement("div");
+      actions.className = "day-item-actions";
+      const ed = document.createElement("button");
+      ed.type = "button";
+      ed.className = "btn btn-small";
+      ed.textContent = "Edit";
+      ed.addEventListener("click", function () { beginEdit(a); });
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "btn btn-small btn-danger";
+      del.textContent = "Delete";
+      del.addEventListener("click", function () { deleteActivity(a.id); });
+      actions.appendChild(ed);
+      actions.appendChild(del);
+      row.appendChild(left);
+      row.appendChild(actions);
+      list.appendChild(row);
+    });
+  }
+
+  function beginEdit(a) {
+    editingId = a.id;
+    $("formLegend").textContent = "Edit activity";
+    $("actTime").value = a.time;
+    $("actTitle").value = a.title;
+    $("actLocation").value = a.location || "";
+    $("actNote").value = a.note || "";
+    $("actCategory").value = a.category || "social";
+    $("actRepeat").checked = false;
+    $("repeatLabel").hidden = true;
+    $("cancelEditBtn").hidden = false;
+    $("actTitle").focus();
+  }
+
+  function addActivity(iso, data, repeatWeek) {
+    const c = currentCommunity();
+    const list = monthActivities(c, state.year, state.month);
+    const dates = [iso];
+    if (repeatWeek) {
+      const [y, m, d] = iso.split("-").map(Number);
+      const targetDow = new Date(y, m - 1, d).getDay();
+      const dim = daysInMonth(state.year, state.month);
+      for (let day = 1; day <= dim; day++) {
+        if (new Date(state.year, state.month, day).getDay() === targetDow) {
+          const other = isoDate(state.year, state.month, day);
+          if (dates.indexOf(other) === -1) dates.push(other);
+        }
+      }
+    }
+    dates.forEach(function (date) {
+      const exists = list.some(function (a) {
+        return a.date === date && a.time === data.time && a.title === data.title;
+      });
+      if (exists) return;
+      list.push({
+        id: uid("act"),
+        date: date,
+        time: data.time,
+        title: data.title,
+        category: data.category,
+        location: data.location || "",
+        note: data.note || ""
+      });
+    });
+    save();
+  }
+
+  function saveActivityFromForm() {
+    const title = $("actTitle").value.trim();
+    const time = $("actTime").value;
+    if (!title || !time) {
+      toast("Title and start time are required.");
+      return;
+    }
+    const data = {
+      time: time,
+      title: title,
+      category: $("actCategory").value,
+      location: $("actLocation").value.trim(),
+      note: $("actNote").value.trim()
+    };
+    const c = currentCommunity();
+    const list = monthActivities(c, state.year, state.month);
+    if (editingId) {
+      const a = list.find(function (x) { return x.id === editingId; });
+      if (a) {
+        a.time = data.time;
+        a.title = data.title;
+        a.category = data.category;
+        a.location = data.location;
+        a.note = data.note;
+      }
+      save();
+      resetActivityForm();
+      renderDayList();
+      render();
+      toast("Activity updated");
+      return;
+    }
+    addActivity(selectedISO, data, $("actRepeat").checked);
+    resetActivityForm();
+    renderDayList();
+    render();
+    toast($("actRepeat").checked ? "Added for each matching day this month" : "Activity saved");
+  }
+
+  function saveDayNoteFromForm() {
+    const c = currentCommunity();
+    if (!c || !selectedISO) return;
+    ensureCommunity(c);
+    const text = $("dayNote").value.trim();
+    if (text) c.dayNotes[selectedISO] = text;
+    else delete c.dayNotes[selectedISO];
+    save();
+    render();
+    toast(text ? "Day note saved" : "Day note cleared");
+  }
+
+  function deleteActivity(id) {
+    const c = currentCommunity();
+    const key = monthKey(state.year, state.month);
+    c.months[key] = (c.months[key] || []).filter(function (a) { return a.id !== id; });
+    save();
+    if (editingId === id) resetActivityForm();
+    renderDayList();
+    render();
+    toast("Activity removed");
+  }
+
+  function shiftMonth(delta) {
+    let m = state.month + delta;
+    let y = state.year;
+    if (m < 0) { m = 11; y--; }
+    if (m > 11) { m = 0; y++; }
+    state.month = m;
+    state.year = y;
+    selectedISO = null;
+    save();
+    render();
+  }
+
+  function copyPrevMonth() {
+    const c = currentCommunity();
+    let pm = state.month - 1;
+    let py = state.year;
+    if (pm < 0) { pm = 11; py--; }
+    const src = (c.months && c.months[monthKey(py, pm)]) || [];
+    if (!src.length) {
+      toast("Nothing to copy from " + MONTHS[pm] + " " + py + ".");
+      return;
+    }
+    $("confirmTitle").textContent = "Copy last month?";
+    $("confirmBody").textContent = "Copy " + src.length + " activities from " + MONTHS[pm] + " " + py +
+      " into " + MONTHS[state.month] + " " + state.year +
+      "? Matching days of the month will be filled. Activities already on the calendar will be kept. Day notes are not copied.";
+    $("confirmOk").textContent = "Copy month";
+    const modal = $("confirmModal");
+    $("confirmOk").onclick = function () {
+      const dest = monthActivities(c, state.year, state.month);
+      const dim = daysInMonth(state.year, state.month);
+      let added = 0;
+      src.forEach(function (a) {
+        const day = parseInt(a.date.slice(-2), 10);
+        if (day > dim) return;
+        const date = isoDate(state.year, state.month, day);
+        const exists = dest.some(function (x) {
+          return x.date === date && x.time === a.time && x.title === a.title;
+        });
+        if (exists) return;
+        dest.push({
+          id: uid("act"),
+          date: date,
+          time: a.time,
+          title: a.title,
+          category: a.category,
+          location: a.location || "",
+          note: a.note || ""
+        });
+        added++;
+      });
+      save();
+      modal.close();
+      render();
+      toast("Copied " + added + " activities");
+    };
+    modal.showModal();
+  }
+
+  function communityMatches(c, q) {
+    if (!q) return true;
+    q = q.toLowerCase();
+    const g = COMMUNITY_GROUPS.filter(function (x) { return x.id === communityGroup(c); })[0];
+    return (c.name + " " + c.city + " " + c.state + " " + (g ? g.label : "")).toLowerCase().indexOf(q) !== -1;
+  }
+
+  // Dropdown groups. Stonebridge Suites family = every community listed on stonebridgesuites.com
+  // (including Ridgeview Place, Rotary Senior Living, Sterling Park and The Meadows, which carry their own names).
+  // Grouped by stable id so saved data and custom renames keep their group.
+  const STONEBRIDGE_IDS = [
+    "sbs-ridgeview-place", "rotary-senior-living", "sterling-park-senior-living",
+    "sbs-bancroft", "sbs-carlisle", "sbs-carroll", "sbs-cherokee", "sbs-franklin", "sbs-hartington",
+    "sbs-le-mars", "sbs-milford", "sbs-muscatine", "sbs-north-platte", "sbs-onawa", "sbs-pomeroy",
+    "sbs-rock-rapids", "faulkton-senior-living", "karlstad-senior-living", "shell-rock-senior-living"
+  ];
+  const COMMUNITY_GROUPS = [
+    { id: "accura", label: "Accura HealthCare" },
+    { id: "stonebridge", label: "Stonebridge Suites" },
+    { id: "traditions", label: "Traditions Memory Care" },
+    { id: "other", label: "Other communities" }
+  ];
+
+  function communityGroup(c) {
+    if (STONEBRIDGE_IDS.indexOf(c.id) !== -1) return "stonebridge";
+    if (/^tmc-/.test(c.id) || /^traditions memory care/i.test(c.name || "")) return "traditions";
+    if (/^accura healthcare/i.test(c.name || "") || c.id === "aberdeen-health-rehab" ||
+        c.id === "prairie-view-senior-living" || c.id === "woodlyn-heights-senior-living") return "accura";
+    return "other";
+  }
+
+  function renderCommunityList() {
+    const q = $("communitySearch").value.trim();
+    const box = $("communityList");
+    box.innerHTML = "";
+    const matches = state.communities.filter(function (c) { return communityMatches(c, q); });
+    COMMUNITY_GROUPS.forEach(function (g) {
+      const rows = matches.filter(function (c) { return communityGroup(c) === g.id; });
+      if (!rows.length) return;
+      const head = document.createElement("div");
+      head.className = "community-group";
+      head.setAttribute("role", "presentation");
+      head.textContent = g.label;
+      box.appendChild(head);
+      rows.sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (c) {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "community-row" + (c.id === state.currentId ? " active" : "");
+        row.dataset.group = g.id;
+        row.innerHTML = "<span>" + escapeHtml(c.name) + "</span>" +
+          '<span class="meta">' + escapeHtml([c.city, c.state].filter(Boolean).join(", ")) + "</span>";
+        row.addEventListener("click", function () { trySelectCommunity(c.id); });
+        box.appendChild(row);
+      });
+    });
+  }
+
+  function trySelectCommunity(id) {
+    const c = state.communities.find(function (x) { return x.id === id; });
+    if (!c) return;
+    if (c.pin && !unlocked.has(c.id)) {
+      pinTargetId = c.id;
+      pinBuffer = "";
+      $("pinFor").textContent = c.name;
+      $("pinError").hidden = true;
+      updatePinDots();
+      $("pinModal").showModal();
+      return;
+    }
+    state.currentId = c.id;
+    save();
+    $("communityModal").close();
+    render();
+  }
+
+  function updatePinDots() {
+    $("pinDots").textContent = "●".repeat(pinBuffer.length) + "○".repeat(Math.max(0, 4 - pinBuffer.length));
+  }
+
+  function handlePin(key) {
+    if (key === "clear") { pinBuffer = ""; $("pinError").hidden = true; updatePinDots(); return; }
+    if (key === "del") { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); return; }
+    if (pinBuffer.length >= 4) return;
+    pinBuffer += key;
+    updatePinDots();
+    if (pinBuffer.length === 4) {
+      const c = state.communities.find(function (x) { return x.id === pinTargetId; });
+      if (c && c.pin === pinBuffer) {
+        unlocked.add(c.id);
+        persistUnlock();
+        state.currentId = c.id;
+        save();
+        $("pinModal").close();
+        $("communityModal").close();
+        render();
+      } else {
+        $("pinError").hidden = false;
+        pinBuffer = "";
+        updatePinDots();
+      }
+    }
+  }
+
+  function addCommunity() {
+    const name = $("newName").value.trim();
+    const brand = $("newBrand").value;
+    const pin = $("newPin").value.trim();
+    if (!name) { toast("Enter a community name."); return; }
+    if (pin && !/^\d{4}$/.test(pin)) { toast("PIN must be 4 digits, or leave blank."); return; }
+    if (state.communities.some(function (c) { return c.name.toLowerCase() === name.toLowerCase(); })) {
+      toast("That community is already on the list.");
+      return;
+    }
+    const c = makeCommunity(name, brand, "", "", pin);
+    if (state.communities.some(function (x) { return x.id === c.id; })) c.id = uid("com");
+    state.communities.push(c);
+    state.communities.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    state.currentId = c.id;
+    if (pin) { unlocked.add(c.id); persistUnlock(); }
+    save();
+    $("newName").value = "";
+    $("newPin").value = "";
+    renderCommunityList();
+    render();
+    toast("Added " + name);
+  }
+
+  function openEditCommunity() {
+    const c = currentCommunity();
+    if (!c) return;
+    $("editName").value = c.name;
+    $("editPin").value = c.pin || "";
+    $("editCommunityModal").showModal();
+  }
+
+  function saveCommunityEdits() {
+    const c = currentCommunity();
+    const name = $("editName").value.trim();
+    const pin = $("editPin").value.trim();
+    if (!name) { toast("Name is required."); return; }
+    if (pin && !/^\d{4}$/.test(pin)) { toast("PIN must be 4 digits, or leave blank."); return; }
+    c.name = name;
+    c.pin = pin;
+    save();
+    $("editCommunityModal").close();
+    render();
+    toast("Community updated");
+  }
+
+  function downloadJSON(filename, obj) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  function downloadBackup() {
+    downloadJSON("activity-calendars-backup.json", {
+      type: "activity-calendar-backup",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      currentId: state.currentId,
+      communities: state.communities
+    });
+    toast("Backup downloaded");
+  }
+
+  function importFile(file) {
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        const data = JSON.parse(reader.result);
+        if (/activity-calendar-backup$/.test(data.type || "") && Array.isArray(data.communities)) {
+          data.communities.forEach(mergeCommunity);
+          save();
+          render();
+          toast("Imported backup (" + data.communities.length + " communities)");
+          return;
+        }
+        if (/activity-calendar$/.test(data.type || "") && data.community) {
+          mergeCommunity(data.community);
+          state.currentId = data.community.id;
+          save();
+          render();
+          toast("Imported " + data.community.name);
+          return;
+        }
+        toast("That file is not a calendar backup.");
+      } catch (e) {
+        toast("Could not read that file.");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function mergeCommunity(incoming) {
+    if (!incoming || !incoming.id || !incoming.name) return;
+    ensureCommunity(incoming);
+    const idx = state.communities.findIndex(function (c) { return c.id === incoming.id || c.name === incoming.name; });
+    if (idx === -1) {
+      state.communities.push(incoming);
+      state.communities.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    } else {
+      const cur = state.communities[idx];
+      ensureCommunity(cur);
+      cur.name = incoming.name || cur.name;
+      cur.brand = incoming.brand || cur.brand;
+      if (incoming.pin !== undefined) cur.pin = incoming.pin;
+      cur.months = Object.assign({}, cur.months || {}, incoming.months || {});
+      cur.dayNotes = Object.assign({}, cur.dayNotes || {}, incoming.dayNotes || {});
+    }
+  }
+
+  function safeFilename(s) {
+    return String(s || "calendar").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "");
+  }
+
+  function waitForImages(el) {
+    const imgs = Array.prototype.slice.call(el.querySelectorAll("img"));
+    return Promise.all(imgs.map(function (img) {
+      if (img.complete && img.naturalWidth) return Promise.resolve();
+      return new Promise(function (res) {
+        img.onload = img.onerror = function () { res(); };
+      });
+    }));
+  }
+
+  function printFallback() {
+    document.documentElement.setAttribute("data-print", "a4");
+    toast("Choose Save as PDF in the print dialog. Use A4, landscape.", 5000);
+    setTimeout(function () { window.print(); }, 80);
+  }
+
+  function downloadPdf() {
+    if (pdfBusy) return;
+    const paper = $("paper");
+    const c = currentCommunity();
+    const filename = safeFilename((c && c.name) || "Activity-Calendar") + "-" +
+      MONTHS[state.month] + "-" + state.year + ".pdf";
+    const html = document.documentElement;
+
+    function finish() {
+      html.removeAttribute("data-pdf");
+      pdfBusy = false;
+    }
+
+    if (typeof html2pdf !== "function") {
+      printFallback();
+      return;
+    }
+
+    pdfBusy = true;
+    html.setAttribute("data-pdf", "1");
+    toast("Preparing A4 PDF…");
+
+    waitForImages(paper).then(function () {
+      return html2pdf().set({
+        margin: [6, 6, 6, 6],
+        filename: filename,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          logging: false,
+          backgroundColor: getComputedStyle(paper).backgroundColor || "#fff9ee"
+        },
+        jsPDF: { unit: "mm", format: "a4", orientation: "landscape" },
+        pagebreak: { mode: ["avoid-all"] }
+      }).from(paper).save();
+    }).then(function () {
+      finish();
+      toast("PDF downloaded (A4 landscape)");
+    }).catch(function () {
+      finish();
+      printFallback();
+    });
+  }
+
+  function buildPinPad() {
+    const pad = $("pinPad");
+    pad.innerHTML = "";
+    ["1","2","3","4","5","6","7","8","9","clear","0","del"].forEach(function (k) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = k === "clear" ? "Clear" : k === "del" ? "⌫" : k;
+      b.addEventListener("click", function () { handlePin(k); });
+      pad.appendChild(b);
+    });
+  }
+
+  function bind() {
+    $("prevMonth").addEventListener("click", function () { shiftMonth(-1); });
+    $("nextMonth").addEventListener("click", function () { shiftMonth(1); });
+    $("communityBtn").addEventListener("click", function () {
+      renderCommunityList();
+      $("communityModal").showModal();
+      $("communitySearch").focus();
+    });
+    $("communitySearch").addEventListener("input", renderCommunityList);
+    $("addCommunityBtn").addEventListener("click", addCommunity);
+    $("copyMonthBtn").addEventListener("click", copyPrevMonth);
+    $("pdfBtn").addEventListener("click", downloadPdf);
+    $("backupBtn").addEventListener("click", downloadBackup);
+    $("importBtn").addEventListener("click", function () { $("importFile").click(); });
+    $("importFile").addEventListener("change", function (e) {
+      const f = e.target.files && e.target.files[0];
+      if (f) importFile(f);
+      e.target.value = "";
+    });
+    $("saveActivityBtn").addEventListener("click", saveActivityFromForm);
+    $("saveDayNoteBtn").addEventListener("click", saveDayNoteFromForm);
+    $("cancelEditBtn").addEventListener("click", resetActivityForm);
+    $("saveCommunityBtn").addEventListener("click", saveCommunityEdits);
+    $("settingsBtn").addEventListener("click", openEditCommunity);
+
+    ["actTitle","actLocation","actNote","actTime"].forEach(function (id) {
+      $(id).addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); saveActivityFromForm(); }
+      });
+    });
+    $("communitySearch").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") e.preventDefault();
+    });
+    ["newName","newPin"].forEach(function (id) {
+      $(id).addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); addCommunity(); }
+      });
+    });
+    ["editName","editPin"].forEach(function (id) {
+      $(id).addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); saveCommunityEdits(); }
+      });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        pendingChip = null;
+        $("chipHint").textContent = "Shortcuts — tap a chip, then a day. Or open a day to type your own.";
+        renderChips();
+      }
+    });
+  }
+
+  fillCategorySelect();
+  renderChips();
+  renderLegend();
+  buildPinPad();
+  load();
+  bind();
+  render();
+})();
+
+</script>
+</body>
+</html>
