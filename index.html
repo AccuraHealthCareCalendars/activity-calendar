@@ -1340,6 +1340,7 @@ html[data-print-measure="1"] .print-head { padding-top: calc(6px + 0.16in) !impo
     ["hartington", "Accura HealthCare of Hartington", "Hartington", "NE", "Hartington"],
     ["kenesaw", "Accura HealthCare of Kenesaw", "Kenesaw", "NE", "Kenesaw"],
     ["knoxville", "Accura HealthCare of Knoxville", "Knoxville", "IA", "Knoxville"],
+    ["lake-andes-senior-living", "Lake Andes Senior Living", "Lake Andes", "SD", "Lake Andes Senior Living"],
     ["lake-city", "Accura HealthCare of Lake City", "Lake City", "IA", "Lake City"],
     ["le-mars", "Accura HealthCare of Le Mars", "Le Mars", "IA", "Le Mars"],
     ["marshalltown", "Accura HealthCare of Marshalltown", "Marshalltown", "IA", "Marshalltown"],
@@ -1578,7 +1579,16 @@ html[data-print-measure="1"] .print-head { padding-top: calc(6px + 0.16in) !impo
     const byId = {};
     state.communities.forEach(function (c) { byId[c.id] = c; });
     SEED_COMMUNITIES.forEach(function (row) {
-      const cur = byId[row[0]];
+      let cur = byId[row[0]];
+      // Adopt a community someone already added by hand (e.g. "Lake Andes") instead of adding a duplicate.
+      if (!cur && row[0] === "lake-andes-senior-living") {
+        cur = state.communities.filter(function (c) { return /lake andes/i.test(c.name || ""); })[0];
+        if (cur) {
+          if (!cur.city) cur.city = row[2];
+          if (!cur.state) cur.state = row[3];
+          return;
+        }
+      }
       if (!cur) {
         state.communities.push(makeCommunity(row[1], "", row[2], row[3], "", row[0]));
         return;
@@ -2127,7 +2137,8 @@ html[data-print-measure="1"] .print-head { padding-top: calc(6px + 0.16in) !impo
     if (STONEBRIDGE_IDS.indexOf(c.id) !== -1) return "stonebridge";
     if (/^tmc-/.test(c.id) || /^traditions memory care/i.test(c.name || "")) return "traditions";
     if (/^accura healthcare/i.test(c.name || "") || c.id === "aberdeen-health-rehab" ||
-        c.id === "prairie-view-senior-living" || c.id === "woodlyn-heights-senior-living") return "accura";
+        c.id === "prairie-view-senior-living" || c.id === "woodlyn-heights-senior-living" ||
+        c.id === "lake-andes-senior-living" || /lake andes/i.test(c.name || "")) return "accura";
     return "other";
   }
 
