@@ -2004,6 +2004,57 @@ html[data-print-measure="1"] .print-head { padding-top: calc(6px + 0.16in) !impo
     render();
   }
 
+  // ---- Copy last month, lined up by weekday ------------------------------------
+  // Weekday helpers: nth = which occurrence of that weekday in the month (1..5).
+  function weekdayOfDay(y, m, d) { return new Date(y, m, d).getDay(); }
+  function nthOfDay(d) { return Math.floor((d - 1) / 7) + 1; }
+  function weekdayOccurrences(y, m, wd) {
+    const out = [];
+    const dim = daysInMonth(y, m);
+    for (let d = 1; d <= dim; d++) if (weekdayOfDay(y, m, d) === wd) out.push(d);
+    return out;
+  }
+
+  // Returns [{ src: activity, dates: [iso...] }] describing where each source activity goes.
+  //  - Recurring: same title + time on the same weekday in 3+ different weeks of the source
+  //    month -> placed on every occurrence of that weekday in the target month.
+  //  - One-off: nth weekday -> same nth weekday in the target. If the target has no such
+  //    occurrence but the source date was the LAST occurrence of that weekday, it lands on
+  //    the target's last occurrence. Otherwise it is skipped.
+  function planWeekdayCopy(src, sy, sm, ty, tm) {
+    const groups = {};
+    src.forEach(function (a) {
+      const d = parseInt(a.date.slice(-2), 10);
+      const wd = weekdayOfDay(sy, sm, d);
+      const key = wd + "|" + (a.time || "") + "|" + (a.title || "");
+      if (!groups[key]) groups[key] = { wd: wd, weeks: {}, items: [] };
+      groups[key].weeks[nthOfDay(d)] = true;
+      groups[key].items.push(a);
+    });
+    const plan = [];
+    const doneRecurring = {};
+    src.forEach(function (a) {
+      const d = parseInt(a.date.slice(-2), 10);
+      const wd = weekdayOfDay(sy, sm, d);
+      const key = wd + "|" + (a.time || "") + "|" + (a.title || "");
+      const g = groups[key];
+      const targetOcc = weekdayOccurrences(ty, tm, wd);
+      if (Object.keys(g.weeks).length >= 3) {
+        if (doneRecurring[key]) return;
+        doneRecurring[key] = true;
+        plan.push({ src: g.items[0], dates: targetOcc.map(function (td) { return isoDate(ty, tm, td); }), recurring: true });
+        return;
+      }
+      const nth = nthOfDay(d);
+      const srcOcc = weekdayOccurrences(sy, sm, wd);
+      let td = null;
+      if (nth <= targetOcc.length) td = targetOcc[nth - 1];
+      else if (d === srcOcc[srcOcc.length - 1] && targetOcc.length) td = targetOcc[targetOcc.length - 1];
+      plan.push({ src: a, dates: td ? [isoDate(ty, tm, td)] : [], recurring: false });
+    });
+    return plan;
+  }
+
   function copyPrevMonth() {
     const c = currentCommunity();
     let pm = state.month - 1;
@@ -2017,31 +2068,29 @@ html[data-print-measure="1"] .print-head { padding-top: calc(6px + 0.16in) !impo
     $("confirmTitle").textContent = "Copy last month?";
     $("confirmBody").textContent = "Copy " + src.length + " activities from " + MONTHS[pm] + " " + py +
       " into " + MONTHS[state.month] + " " + state.year +
-      "? Matching days of the month will be filled. Activities already on the calendar will be kept. Day notes are not copied.";
+      "? Weekly activities will be placed on the same weekdays (every Monday stays on Mondays). " +
+      "One-time activities move to the same week and weekday. " +
+      "Activities already on the calendar are kept. Day notes are not copied.";
     $("confirmOk").textContent = "Copy month";
     const modal = $("confirmModal");
     $("confirmOk").onclick = function () {
       const dest = monthActivities(c, state.year, state.month);
-      const dim = daysInMonth(state.year, state.month);
+      const plan = planWeekdayCopy(src, py, pm, state.year, state.month);
       let added = 0;
-      src.forEach(function (a) {
-        const day = parseInt(a.date.slice(-2), 10);
-        if (day > dim) return;
-        const date = isoDate(state.year, state.month, day);
-        const exists = dest.some(function (x) {
-          return x.date === date && x.time === a.time && x.title === a.title;
+      plan.forEach(function (p) {
+        const a = p.src;
+        p.dates.forEach(function (date) {
+          const exists = dest.some(function (x) {
+            return x.date === date && x.time === a.time && x.title === a.title;
+          });
+          if (exists) return;
+          const copy = {};
+          Object.keys(a).forEach(function (k) { copy[k] = a[k]; });
+          copy.id = uid("act");
+          copy.date = date;
+          dest.push(copy);
+          added++;
         });
-        if (exists) return;
-        dest.push({
-          id: uid("act"),
-          date: date,
-          time: a.time,
-          title: a.title,
-          category: a.category,
-          location: a.location || "",
-          note: a.note || ""
-        });
-        added++;
       });
       save();
       modal.close();
