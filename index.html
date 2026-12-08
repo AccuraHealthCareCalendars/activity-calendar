@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#2F3A44">
   <title>Activity Calendar</title>
   <style>
-/* Neutral palette: slate/charcoal + soft terracotta accent */
+/* Neutral palette: gray #323e48 + white */
 :root {
-  --slate: #2F3A44;
-  --slate-deep: #1F272E;
+  --slate: #323e48;
+  --slate-deep: #232c33;
   --slate-mid: #4A5864;
   --accent: #C0703F;
   --accent-deep: #9C5530;
   --mid-tone: #6B5F58;
-  --cream: #F7F1DD;
+  --cream: #FFFFFF;
   --cream-soft: #FAFAFA;
   --sage: #527267;
   --sage-leaf: #7E994A;
@@ -22,7 +22,7 @@
   --paper: #fffdf8;
   --paper-edge: #e4dcc8;
   --muted: #5c6770;
-  --rule: #d9d1c0;
+  --rule: #cfd4d8;
   --white: #ffffff;
   --danger: #8b3a2a;
   --shadow: 0 18px 40px rgba(47, 58, 68, 0.12);
@@ -34,12 +34,12 @@
   --cat-outing: #7E994A;
   --cat-special: #C0703F;
 
-  --season-bg: #efe8d6;
-  --season-wash: #f4efe3;
-  --season-paper: #fffdf8;
-  --season-paper-edge: #e4dcc8;
-  --season-accent: #7E994A;
-  --season-accent-soft: #e7eedc;
+  --season-bg: #ffffff;
+  --season-wash: #f1f3f4;
+  --season-paper: #ffffff;
+  --season-paper-edge: #d3d8dc;
+  --season-accent: #6b7680;
+  --season-accent-soft: #eef0f2;
   --season-ink: #323E48;
 }
 
@@ -85,116 +85,16 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   border: 0;
 }
 
-/* ---------- Seasonal months ---------- */
-/* January — winter, cool navy/ice, evergreen */
-html[data-month="1"] {
-  --season-bg: #d7e2ea;
-  --season-wash: #eef4f8;
-  --season-paper: #f6fafc;
-  --season-paper-edge: #c5d3de;
-  --season-accent: #2d5a45;
-  --season-accent-soft: #dce8e2;
-  --season-bg-image: radial-gradient(circle at 12% 18%, rgba(255,255,255,.55) 0 2px, transparent 3px),
-    radial-gradient(circle at 78% 12%, rgba(255,255,255,.4) 0 1.5px, transparent 3px);
-}
-/* February — winter + subtle hearts/warmth */
-html[data-month="2"] {
-  --season-bg: #eadde3;
-  --season-wash: #f7ecef;
-  --season-paper: #fdf7f8;
-  --season-paper-edge: #e0cdd4;
-  --season-accent: #8a4458;
-  --season-accent-soft: #f3e4e9;
-}
-/* March — early spring, thaw, soft green */
-html[data-month="3"] {
-  --season-bg: #e1eadf;
-  --season-wash: #eef5ee;
-  --season-paper: #f8fbf6;
-  --season-paper-edge: #cddbc9;
-  --season-accent: #6a8f72;
-  --season-accent-soft: #e5efe6;
-}
-/* April — spring blossoms */
-html[data-month="4"] {
-  --season-bg: #eadfe6;
-  --season-wash: #f6eef3;
-  --season-paper: #fff8fb;
-  --season-paper-edge: #e3d0db;
-  --season-accent: #8a6a86;
-  --season-accent-soft: #f3e7ef;
-}
-/* May — late spring garden */
-html[data-month="5"] {
-  --season-bg: #dce8d6;
-  --season-wash: #eef6ea;
-  --season-paper: #f7fbf4;
-  --season-paper-edge: #c9d9c0;
-  --season-accent: #527267;
-  --season-accent-soft: #e4eee6;
-}
-/* June — early summer, light and bright */
-html[data-month="6"] {
-  --season-bg: #e4eef4;
-  --season-wash: #f2f8fb;
-  --season-paper: #fbfdff;
-  --season-paper-edge: #c9d8e2;
-  --season-accent: #3d7ea6;
-  --season-accent-soft: #e3eef6;
-}
-/* July — summer + tasteful patriotic (slate + a little red) */
-html[data-month="7"] {
-  --season-bg: #e4eaf1;
-  --season-wash: #f3e8e1;
-  --season-paper: #fbf8f4;
-  --season-paper-edge: #d4c7bb;
-  --season-accent: #C0703F;
-  --season-accent-soft: #fde8e1;
-}
-/* August — late summer warmth */
-html[data-month="8"] {
-  --season-bg: #f0e4d0;
-  --season-wash: #f8eee0;
-  --season-paper: #fffaf2;
-  --season-paper-edge: #e2d0b4;
-  --season-accent: #c47a32;
-  --season-accent-soft: #f6ead8;
-}
-/* September — early fall gold/harvest */
-html[data-month="9"] {
-  --season-bg: #efe3c8;
-  --season-wash: #f6edd8;
-  --season-paper: #fff9ee;
-  --season-paper-edge: #e2d2ae;
-  --season-accent: #b8862c;
-  --season-accent-soft: #f4e9cf;
-}
-/* October — harvest/fall amber */
-html[data-month="10"] {
-  --season-bg: #edd6b4;
-  --season-wash: #f6e6cc;
-  --season-paper: #fff6ea;
-  --season-paper-edge: #e0c49a;
-  --season-accent: #c56a28;
-  --season-accent-soft: #f6e4d0;
-}
-/* November — late fall / thanksgiving warmth */
-html[data-month="11"] {
-  --season-bg: #e8d5c0;
-  --season-wash: #f3e6d4;
-  --season-paper: #fbf4ea;
-  --season-paper-edge: #d8c3a8;
-  --season-accent: #8a4f2c;
-  --season-accent-soft: #f0e2d2;
-}
-/* December — dignified Christmas, evergreen + gold/cream */
-html[data-month="12"] {
-  --season-bg: #e4e4d6;
-  --season-wash: #f4efe0;
-  --season-paper: #fbf8ee;
-  --season-paper-edge: #d4c9a8;
-  --season-accent: #2d5a45;
-  --season-accent-soft: #e6eee7;
+/* ---------- One color scheme for every month ----------
+   Dark = gray #323e48, light = white. No seasonal/monthly themes. */
+html, html[data-month] {
+  --season-bg: #ffffff;
+  --season-wash: #f1f3f4;
+  --season-paper: #ffffff;
+  --season-paper-edge: #d3d8dc;
+  --season-accent: #6b7680;
+  --season-accent-soft: #eef0f2;
+  --season-bg-image: none;
 }
 
 .topbar {
@@ -416,7 +316,7 @@ html[data-month="12"] {
   inset: 0 0 auto 0;
   height: 6px;
   border-radius: 8px 8px 0 0;
-  background: linear-gradient(90deg, var(--slate) 0 42%, var(--mid-tone) 58%, var(--accent) 100%);
+  background: linear-gradient(90deg, #323e48 0%, #6b7680 100%);
   pointer-events: none;
 }
 .print-head {
@@ -833,104 +733,150 @@ textarea {
   .topbar-divider { display: none; }
 }
 
-/* Compact layout used while capturing the A4 PDF */
-html[data-pdf="1"] body { background: var(--season-bg); }
-html[data-pdf="1"] .paper {
-  box-shadow: none;
-  max-width: none;
-  width: 1100px;
-}
-html[data-pdf="1"] .day { min-height: 0; }
-html[data-pdf="1"] .event { font-size: 11px; padding: 2px 5px; }
-html[data-pdf="1"] .day-note-flag { -webkit-line-clamp: 4; font-size: 11px; }
-html[data-pdf="1"] .empty-state { display: none; }
-
-/* ---- Print / Save as PDF fallback: one month, one A4 landscape page ---- */
-@page { size: A4 landscape; margin: 8mm; }
+/* =====================================================================
+   One-page output: US Letter landscape.
+   The same compact layout is used for browser Print (Ctrl+P) and for the
+   Download PDF capture (html[data-pdf="1"]), so both fit on one page.
+   ===================================================================== */
+@page { size: letter landscape; margin: 0.3in; }
 
 @media print {
   html, body {
-    background: white !important;
-    margin: 0;
-    padding: 0;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
     color: #111;
+    height: 7.9in;            /* 8.5in - 2 x 0.3in */
+    overflow: hidden;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
+  #app { height: 7.9in; display: flex; flex-direction: column; }
   .no-print, .no-print * { display: none !important; }
-  .stage { padding: 0; }
+  dialog, .toast { display: none !important; }
+  .stage {
+    padding: 0 !important;
+    margin: 0;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 7.9in;
+    overflow: hidden;
+  }
+}
+
+@media print {
   .paper {
     box-shadow: none;
     border: 0;
     border-radius: 0;
     padding: 0;
+    margin: 0;
     max-width: none;
     width: 100%;
-    background: var(--season-paper) !important;
+    height: 7.9in;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #ffffff !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  .paper::before { display: none; }
+}
+html[data-pdf="1"] body { background: #ffffff; }
+html[data-pdf="1"] .paper {
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  width: 100%;
+  height: 7.9in;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff !important;
+}
+html[data-pdf="1"] .no-print, html[data-pdf="1"] .no-print * { display: none !important; }
+
+@media print {
   .print-head {
-    border-bottom: 3pt solid #3E5566;
-    box-shadow: 0 3pt 0 var(--season-accent);
-    padding-bottom: 4pt;
-    margin-bottom: 2pt;
+    flex: 0 0 auto;
+    border-bottom: 2.5pt solid #323e48;
+    box-shadow: none;
+    padding: 0 0 3pt;
+    margin: 0;
   }
-  .logo-color { height: 28pt; margin-bottom: 4pt; }
-  .print-community { font-size: 18pt; }
-  .print-label { font-size: 12pt; }
-  .print-month { font-size: 14pt; }
-  .print-values { font-size: 7pt; }
+  .print-community { font-size: 17pt; line-height: 1.05; color: #323e48; }
+  .print-label { font-size: 10pt; }
+  .print-month { font-size: 14pt; line-height: 1.05; }
   .weekday-row {
-    background: #3E5566 !important;
+    flex: 0 0 auto;
+    background: #323e48 !important;
     color: white !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-    margin-top: 4pt;
+    margin-top: 3pt;
   }
-  .weekday-row span { font-size: 8pt; padding: 3pt 0; }
+  .weekday-row span { font-size: 8pt; padding: 2.5pt 0; }
   .cal-grid {
+    flex: 1 1 auto;
     min-height: 0;
     height: auto;
+    grid-auto-rows: minmax(0, 1fr);
+    overflow: hidden;
   }
   .day {
-    min-height: 0;
+    min-height: 0 !important;
     height: auto;
-    padding: 2pt 3pt;
+    padding: 1.5pt 2.5pt 1pt;
+    gap: 1pt;
+    overflow: hidden;
     break-inside: avoid;
-    background: var(--season-paper) !important;
+    page-break-inside: avoid;
+    background: #ffffff !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  .day.outside { background: #f3f0ea !important; }
-  .day .num { font-size: 11pt; width: 14pt; height: 14pt; }
+  .day.outside { background: #f1f3f4 !important; }
+  .day.selected { box-shadow: none; background: #ffffff !important; }
+  .day .num { font-size: 10pt; width: 13pt; height: 13pt; }
   .event {
-    font-size: 7.5pt;
-    padding: 1pt 3pt;
-    border-left-width: 3.5pt;
+    flex: 0 0 auto;
+    font-size: 7pt;
+    line-height: 1.15;
+    padding: 0.6pt 2.5pt;
+    border-left-width: 3pt;
+    overflow: hidden;
+    overflow-wrap: anywhere;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-    background: var(--cat-bg) !important;
+    background-color: var(--cat-bg) !important;
   }
   .event .loc { display: none; }
   .day-note-flag {
-    font-size: 7pt;
-    -webkit-line-clamp: 4;
+    flex: 0 0 auto;
+    font-size: 6.5pt;
+    line-height: 1.15;
+    padding: 0.6pt 2.5pt;
+    -webkit-line-clamp: 2;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+  .holiday-flag { font-size: 6pt; flex: 0 0 auto; }
   .print-foot {
-    font-size: 8pt;
+    flex: 0 0 auto;
+    font-size: 7.5pt;
     color: #333;
-    border-top: 2pt solid var(--season-accent);
-    margin-top: 4pt;
+    border-top: 1.5pt solid #6b7680;
+    margin-top: 2pt;
+    padding-top: 2pt;
   }
-  .holiday-flag { font-size: 6.5pt; }
+  .print-legend { font-size: 7.5pt; }
 
-  /* Grayscale-safe patterns on top of color fills */
-  .cat-spiritual { background-image: repeating-linear-gradient(90deg, transparent, transparent 4pt, rgba(0,0,0,.08) 4pt, rgba(0,0,0,.08) 5pt); }
-  .cat-physical { background-image: repeating-linear-gradient(135deg, transparent, transparent 3pt, rgba(0,0,0,.1) 3pt, rgba(0,0,0,.1) 4.5pt); }
-  .cat-social { background-image: radial-gradient(#000 0.55pt, transparent 0.65pt); background-size: 5pt 5pt; }
-  .cat-cognitive { background-image: repeating-linear-gradient(0deg, transparent, transparent 3.5pt, rgba(0,0,0,.1) 3.5pt, rgba(0,0,0,.1) 4.5pt); }
+  /* Grayscale dot/stripe patterns removed: they caused garbled-looking text in Chrome/Edge print */
   .cat-outing { box-shadow: inset 0 0 0 1.2pt #527267; }
   .cat-special { box-shadow: inset 0 0 0 2pt #C0703F; }
 
@@ -941,8 +887,155 @@ html[data-pdf="1"] .empty-state { display: none; }
   }
 }
 
+/* Download PDF capture: mirror the print rules (html2canvas ignores @media print) */
+html[data-pdf="1"] .print-head {
+    flex: 0 0 auto;
+    border-bottom: 2.5pt solid #323e48;
+    box-shadow: none;
+    padding: 0 0 3pt;
+    margin: 0;
+  }
+html[data-pdf="1"] .print-community { font-size: 17pt; line-height: 1.05; color: #323e48; }
+html[data-pdf="1"] .print-label { font-size: 10pt; }
+html[data-pdf="1"] .print-month { font-size: 14pt; line-height: 1.05; }
+html[data-pdf="1"] .weekday-row {
+    flex: 0 0 auto;
+    background: #323e48 !important;
+    color: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    margin-top: 3pt;
+  }
+html[data-pdf="1"] .weekday-row span { font-size: 8pt; padding: 2.5pt 0; }
+html[data-pdf="1"] .cal-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    grid-auto-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+html[data-pdf="1"] .day {
+    min-height: 0 !important;
+    height: auto;
+    padding: 1.5pt 2.5pt 1pt;
+    gap: 1pt;
+    overflow: hidden;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+html[data-pdf="1"] .day.outside { background: #f1f3f4 !important; }
+html[data-pdf="1"] .day.selected { box-shadow: none; background: #ffffff !important; }
+html[data-pdf="1"] .day .num { font-size: 10pt; width: 13pt; height: 13pt; }
+html[data-pdf="1"] .event {
+    flex: 0 0 auto;
+    font-size: 7pt;
+    line-height: 1.15;
+    padding: 0.6pt 2.5pt;
+    border-left-width: 3pt;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background-color: var(--cat-bg) !important;
+  }
+html[data-pdf="1"] .event .loc { display: none; }
+html[data-pdf="1"] .day-note-flag {
+    flex: 0 0 auto;
+    font-size: 6.5pt;
+    line-height: 1.15;
+    padding: 0.6pt 2.5pt;
+    -webkit-line-clamp: 2;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+html[data-pdf="1"] .holiday-flag { font-size: 6pt; flex: 0 0 auto; }
+html[data-pdf="1"] .print-foot {
+    flex: 0 0 auto;
+    font-size: 7.5pt;
+    color: #333;
+    border-top: 1.5pt solid #6b7680;
+    margin-top: 2pt;
+    padding-top: 2pt;
+  }
+html[data-pdf="1"] .print-legend { font-size: 7.5pt; }
+  /* Grayscale dot/stripe patterns removed: they caused garbled-looking text in Chrome/Edge print */
+/* (removed inset box-shadow for PDF capture: html2canvas drew it over the entry text) */
+/* (removed inset box-shadow for PDF capture: html2canvas drew it over the entry text) */
+html[data-pdf="1"] button.day {
+    appearance: none;
+    -webkit-appearance: none;
+    color: #111;
+  }
+html[data-pdf="1"] .print-head { border-bottom: 2.5pt solid #323e48; box-shadow: none; }
+
+
+/* Measurement-only mirror of the browser-print page rules, so JS can measure the
+   printed layout (and shrink crowded days) before Ctrl+P / Download PDF. */
+html[data-print-measure="1"] body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+html[data-print-measure="1"] .no-print, html[data-print-measure="1"] .no-print * { display: none !important; }
+html[data-print-measure="1"] dialog, html[data-print-measure="1"] .toast { display: none !important; }
+html[data-print-measure="1"] .stage { padding: 0 !important; margin: 0; }
+html[data-print-measure="1"] .paper {
+  box-shadow: none; border: 0; border-radius: 0; padding: 0; margin: 0;
+  max-width: none; width: 100%; height: 7.9in;
+  display: flex; flex-direction: column; overflow: hidden; background: #ffffff !important;
+}
+
+/* Auto-fit: crowded days get smaller entry text/padding (set by JS, --pfit 0.55..1) */
+@media print {
+  .day { gap: calc(1pt * var(--pfit, 1)); padding: calc(1.5pt * var(--pfit, 1)) 2.5pt calc(1pt * var(--pfit, 1)); }
+  .day .num { font-size: calc(10pt * var(--pfit, 1)); width: calc(13pt * var(--pfit, 1)); height: calc(13pt * var(--pfit, 1)); }
+  .event { font-size: calc(7pt * var(--pfit, 1)); padding: calc(0.6pt * var(--pfit, 1)) 2.5pt; }
+  .day-note-flag { font-size: calc(6.5pt * var(--pfit, 1)); padding: calc(0.6pt * var(--pfit, 1)) 2.5pt; }
+  .holiday-flag { font-size: calc(6pt * var(--pfit, 1)); }
+}
+html[data-pdf="1"] .day { gap: calc(1pt * var(--pfit, 1)); padding: calc(1.5pt * var(--pfit, 1)) 2.5pt calc(1pt * var(--pfit, 1)); }
+html[data-pdf="1"] .day .num { font-size: calc(10pt * var(--pfit, 1)); width: calc(13pt * var(--pfit, 1)); height: calc(13pt * var(--pfit, 1)); }
+html[data-pdf="1"] .event { font-size: calc(7pt * var(--pfit, 1)); padding: calc(0.6pt * var(--pfit, 1)) 2.5pt; }
+html[data-pdf="1"] .day-note-flag { font-size: calc(6.5pt * var(--pfit, 1)); padding: calc(0.6pt * var(--pfit, 1)) 2.5pt; }
+html[data-pdf="1"] .holiday-flag { font-size: calc(6pt * var(--pfit, 1)); }
+html[data-print-measure="1"] .day { gap: calc(1pt * var(--pfit, 1)); padding: calc(1.5pt * var(--pfit, 1)) 2.5pt calc(1pt * var(--pfit, 1)); }
+html[data-print-measure="1"] .day .num { font-size: calc(10pt * var(--pfit, 1)); width: calc(13pt * var(--pfit, 1)); height: calc(13pt * var(--pfit, 1)); }
+html[data-print-measure="1"] .event { font-size: calc(7pt * var(--pfit, 1)); padding: calc(0.6pt * var(--pfit, 1)) 2.5pt; }
+html[data-print-measure="1"] .day-note-flag { font-size: calc(6.5pt * var(--pfit, 1)); padding: calc(0.6pt * var(--pfit, 1)) 2.5pt; }
+html[data-print-measure="1"] .holiday-flag { font-size: calc(6pt * var(--pfit, 1)); }
+html[data-print-measure="1"] .print-head { flex: 0 0 auto; border-bottom: 2.5pt solid #323e48; box-shadow: none; padding: 0 0 3pt; margin: 0; }
+html[data-print-measure="1"] .print-community { font-size: 17pt; line-height: 1.05; }
+html[data-print-measure="1"] .print-label { font-size: 10pt; }
+html[data-print-measure="1"] .print-month { font-size: 14pt; line-height: 1.05; }
+html[data-print-measure="1"] .weekday-row { flex: 0 0 auto; margin-top: 3pt; }
+html[data-print-measure="1"] .weekday-row span { font-size: 8pt; padding: 2.5pt 0; }
+html[data-print-measure="1"] .cal-grid { flex: 1 1 auto; min-height: 0; grid-auto-rows: minmax(0, 1fr); overflow: hidden; }
+html[data-print-measure="1"] .day { min-height: 0 !important; overflow: hidden; }
+html[data-print-measure="1"] .event { line-height: 1.15; }
+html[data-print-measure="1"] .event .loc { display: none; }
+html[data-print-measure="1"] .day-note-flag { line-height: 1.15; -webkit-line-clamp: 2; }
+html[data-print-measure="1"] .print-foot { flex: 0 0 auto; font-size: 7.5pt; margin-top: 2pt; padding-top: 2pt; }
+
 /* De-branded: no logos, values line, or brand pills */
 .logo-white, .logo-color, .values-line, .print-values, .brand-pill, .topbar-divider { display: none !important; }
+
+/* Off-screen stage that mimics the printed page box (Letter landscape minus 0.3in margins) */
+#printMeasureStage {
+  position: fixed;
+  left: -20000px;
+  top: 0;
+  width: 10.4in;
+  height: 7.9in;
+  overflow: hidden;
+  background: #ffffff;
+  pointer-events: none;
+}
+
+/* Day contents keep their natural height; crowded days shrink via --pfit instead of squashing lines */
+@media print {
+  .day > * { flex-shrink: 0; }
+}
+html[data-pdf="1"] .day > *,
+html[data-print-measure="1"] .day > * { flex-shrink: 0; }
 
 </style>
 </head>
@@ -2180,9 +2273,67 @@ html[data-pdf="1"] .empty-state { display: none; }
     }));
   }
 
+
+  // ---- One-page print auto-fit -------------------------------------------------
+  // Measures the printed layout in an off-screen clone sized like the Letter
+  // landscape page box. If any day is too crowded, the entry text/padding is
+  // scaled down (--pfit) on that day only, so nothing is cut off mid-line.
+  function dayOverflows(day) {
+    const kids = day.children;
+    if (!kids.length) return false;
+    const cs = getComputedStyle(day);
+    const limit = day.getBoundingClientRect().bottom - (parseFloat(cs.paddingBottom) || 0) -
+      (parseFloat(cs.borderBottomWidth) || 0);
+    const last = kids[kids.length - 1].getBoundingClientRect().bottom;
+    return last > limit + 0.5;
+  }
+
+  function fitOneDay(day) {
+    day.style.removeProperty("--pfit");
+    if (!dayOverflows(day)) return;
+    let lo = 0.5, hi = 1;
+    for (let i = 0; i < 7; i++) {
+      const mid = (lo + hi) / 2;
+      day.style.setProperty("--pfit", mid.toFixed(3));
+      if (dayOverflows(day)) hi = mid; else lo = mid;
+    }
+    day.style.setProperty("--pfit", (Math.floor(lo * 100) / 100).toFixed(2));
+  }
+
+  function computePrintFit() {
+    const paper = $("paper");
+    const stage = document.createElement("div");
+    stage.id = "printMeasureStage";
+    stage.setAttribute("aria-hidden", "true");
+    const clone = paper.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
+    stage.appendChild(clone);
+    document.body.appendChild(stage);
+    const html = document.documentElement;
+    html.setAttribute("data-print-measure", "1");
+    try {
+      const srcDays = paper.querySelectorAll(".cal-grid .day");
+      const cloneDays = clone.querySelectorAll(".cal-grid .day");
+      for (let i = 0; i < srcDays.length; i++) {
+        fitOneDay(cloneDays[i]);
+        const v = cloneDays[i].style.getPropertyValue("--pfit");
+        if (v) srcDays[i].style.setProperty("--pfit", v);
+        else srcDays[i].style.removeProperty("--pfit");
+      }
+    } finally {
+      html.removeAttribute("data-print-measure");
+      stage.remove();
+    }
+  }
+
+  function clearPrintFit() {
+    document.querySelectorAll("#calGrid .day").forEach(function (d) { d.style.removeProperty("--pfit"); });
+  }
+
   function printFallback() {
-    document.documentElement.setAttribute("data-print", "a4");
-    toast("Choose Save as PDF in the print dialog. Use A4, landscape.", 5000);
+    document.documentElement.setAttribute("data-print", "letter");
+    toast("Choose Save as PDF in the print dialog. Use Letter, landscape.", 5000);
     setTimeout(function () { window.print(); }, 80);
   }
 
@@ -2196,6 +2347,7 @@ html[data-pdf="1"] .empty-state { display: none; }
 
     function finish() {
       html.removeAttribute("data-pdf");
+      clearPrintFit();
       pdfBusy = false;
     }
 
@@ -2205,26 +2357,35 @@ html[data-pdf="1"] .empty-state { display: none; }
     }
 
     pdfBusy = true;
+    computePrintFit();
     html.setAttribute("data-pdf", "1");
-    toast("Preparing A4 PDF…");
+    toast("Preparing Letter PDF…");
 
+    // US Letter landscape, 0.3in margins. The captured .paper is sized to exactly
+    // the printable area (see html[data-pdf="1"] rules), so the PDF is one page.
+    const MARGIN_MM = 7.62; // 0.3in
     waitForImages(paper).then(function () {
       return html2pdf().set({
-        margin: [6, 6, 6, 6],
+        margin: [MARGIN_MM, MARGIN_MM, MARGIN_MM, MARGIN_MM],
         filename: filename,
         image: { type: "jpeg", quality: 0.98 },
         html2canvas: {
           scale: 2,
           useCORS: true,
           logging: false,
-          backgroundColor: getComputedStyle(paper).backgroundColor || "#fff9ee"
+          backgroundColor: "#ffffff"
         },
-        jsPDF: { unit: "mm", format: "a4", orientation: "landscape" },
-        pagebreak: { mode: ["avoid-all"] }
-      }).from(paper).save();
-    }).then(function () {
+        jsPDF: { unit: "mm", format: "letter", orientation: "landscape" },
+        pagebreak: { mode: [] }
+      }).from(paper).toPdf().get("pdf");
+    }).then(function (pdf) {
+      // Safety net: if rounding ever produced an extra (blank) page, drop it.
+      while (pdf.internal.getNumberOfPages() > 1) {
+        pdf.deletePage(pdf.internal.getNumberOfPages());
+      }
+      pdf.save(filename);
       finish();
-      toast("PDF downloaded (A4 landscape)");
+      toast("PDF downloaded (Letter landscape)");
     }).catch(function () {
       finish();
       printFallback();
@@ -2255,6 +2416,8 @@ html[data-pdf="1"] .empty-state { display: none; }
     $("addCommunityBtn").addEventListener("click", addCommunity);
     $("copyMonthBtn").addEventListener("click", copyPrevMonth);
     $("pdfBtn").addEventListener("click", downloadPdf);
+    window.addEventListener("beforeprint", computePrintFit);
+    window.addEventListener("afterprint", clearPrintFit);
     $("backupBtn").addEventListener("click", downloadBackup);
     $("importBtn").addEventListener("click", function () { $("importFile").click(); });
     $("importFile").addEventListener("change", function (e) {
