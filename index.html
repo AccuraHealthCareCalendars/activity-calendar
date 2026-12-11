@@ -1550,6 +1550,160 @@ html[data-print-measure="1"] .print-head { padding-top: calc(6px + 0.16in) !impo
     return out;
   }
 
+  // Accura HealthCare of Aurelia, December 2026 (transcribed from the community's printed calendar).
+  const AURELIA_DEC_2026_FLAG = "accura-seeded-aurelia-2026-12";
+
+  function buildAureliaDecember2026() {
+    // [day, time, title, category]
+    const rows = [
+      [1, "10:30", "EZ Short Story: A Very Blue Art Club", "cognitive"],
+      [1, "11:15", "Daily Chronicle", "cognitive"],
+      [1, "15:00", "Bingo w/St. Paul Lutheran Friends", "social"],
+      [1, "16:00", "Ice Cream Social", "social"],
+      [2, "10:30", "Snowball Toss", "physical"],
+      [2, "11:00", "Daily Chronicle", "cognitive"],
+      [2, "15:00", "Bible Study w/Faith Bible-Storm Lake", "spiritual"],
+      [2, "16:00", "Who Are We?/Social", "social"],
+      [3, "10:30", "Discussion about Christmas in Iceland", "cognitive"],
+      [3, "11:00", "Daily Chronicle and 20 Questions", "cognitive"],
+      [3, "15:00", "Resident Council", "social"],
+      [3, "16:00", "December IQ/Social", "cognitive"],
+      [4, "10:30", "Friday Fitness", "physical"],
+      [4, "11:00", "Daily Chronicle", "cognitive"],
+      [4, "15:00", "EZ Spin and Think: Winter Edition", "cognitive"],
+      [4, "16:00", "Plucky Puffins/Social", "social"],
+      [5, "15:00", "Bible Study w/Janeen & Sharon B", "spiritual"],
+      [6, "10:00", "Sunnybrook Church Service Ch. 4", "spiritual"],
+      [6, "10:30", "Lutheran Church Service Ch. 5", "spiritual"],
+      [7, "10:30", "Fitness Fun", "physical"],
+      [7, "11:00", "Daily Chronicle", "cognitive"],
+      [7, "15:00", "EZ Yahtzee", "cognitive"],
+      [7, "16:00", "Virtual Tour of the USS Arizona Memorial", "cognitive"],
+      [8, "09:30", "Manicures and Hand Massages", "physical"],
+      [8, "15:00", "Bingo", "cognitive"],
+      [8, "16:00", "Monthly Birthday Party", "special"],
+      [9, "10:30", "Bat the Balloon", "physical"],
+      [9, "11:00", "Daily Chronicle", "cognitive"],
+      [9, "15:00", "Bible Study w/St. John Lutheran-Hanover", "spiritual"],
+      [9, "17:00", "Resident & Family Christmas!", "special"],
+      [9, "17:20", "Santa's Coming!!", "special"],
+      [10, "11:00", "Bible Study w/Faith Community-Palmer", "spiritual"],
+      [10, "15:00", "December Can You Picture This?", "cognitive"],
+      [10, "16:00", "December Random Trivia/Social", "cognitive"],
+      [11, "10:30", "Exercise Group", "physical"],
+      [11, "11:00", "Daily Chronicle", "cognitive"],
+      [11, "15:00", "Picture It: Can You See the Big Picture?", "cognitive"],
+      [11, "16:00", "History of Kraft/Social", "social"],
+      [12, "10:00", "Bible Study w/Janeen & Sharon B", "spiritual"],
+      [13, "10:00", "Sunnybrook Church Service Ch. 4", "spiritual"],
+      [13, "10:30", "Lutheran Church Service Ch. 5", "spiritual"],
+      [14, "10:30", "Move & Groove Monday", "physical"],
+      [14, "11:00", "Daily Chronicle", "cognitive"],
+      [14, "15:00", "POKENO", "cognitive"],
+      [14, "16:00", "History of Gingerbread/Social", "social"],
+      [15, "10:30", "Holiday Hangman", "cognitive"],
+      [15, "11:15", "Daily Chronicle", "cognitive"],
+      [15, "15:00", "Bingo", "cognitive"],
+      [15, "16:00", "Cookie Social", "social"],
+      [16, "10:30", "Ring Toss", "physical"],
+      [16, "11:00", "Daily Chronicle", "cognitive"],
+      [16, "15:00", "Bible Study w/St. Paul Lutheran-Aurelia", "spiritual"],
+      [16, "16:00", "December EZ Trivia/Social", "cognitive"],
+      [17, "10:30", "Travel Brief: Warming up to Iceland", "cognitive"],
+      [17, "11:00", "Daily Chronicle and December Table Talk Tidbits", "cognitive"],
+      [17, "15:00", "Catholic Mass w/Fr. Dan Rupp", "spiritual"],
+      [18, "10:30", "Fit & Fun Friday", "physical"],
+      [18, "11:00", "Daily Chronicle", "cognitive"],
+      [18, "15:00", "Holiday Craft w/Audrey", "social"],
+      [18, "16:00", "December EZ Detective Puzzles/Social", "cognitive"],
+      [19, "15:00", "Game w/Midwest Christian Services Group", "social"],
+      [20, "10:00", "Sunnybrook Church Service Ch. 4", "spiritual"],
+      [20, "10:30", "Lutheran Church Service Ch. 5", "spiritual"],
+      [21, "10:30", "Monday Morning Fitness", "physical"],
+      [21, "11:00", "Daily Chronicle", "cognitive"],
+      [21, "15:00", "Roll & Cover Christmas Dice Game", "cognitive"],
+      [21, "16:00", "Finish the Holiday Song Lyric/Social", "cognitive"],
+      [22, "09:30", "Manicures and Hand Massages", "physical"],
+      [22, "15:00", "Bingo w/Jeff with Care Initiatives Hospice", "social"],
+      [22, "16:00", "Cinnamon Rolls Social", "social"],
+      [23, "10:30", "Group Fit & Fun", "physical"],
+      [23, "11:00", "Daily Chronicle", "cognitive"],
+      [23, "15:00", "Bible Stories w/Carolyn (Storm Lake Jehovah's Witnesses)", "spiritual"],
+      [23, "16:00", "Bible Trivia/Social", "spiritual"],
+      [24, "10:30", "Which Picture Fits Here? 'Twas the Night Before Christmas Edition", "cognitive"],
+      [24, "11:00", "Daily Chronicle", "cognitive"],
+      [24, "15:00", "Holiday Movie", "social"],
+      [25, "09:00", "40th Anniversary Disney Parks Magical Christmas Day Parade on Ch. 5 (ABC)", "social"],
+      [25, "12:00", "Christmas Meal", "special"],
+      [25, "15:00", "Holiday Movie", "social"],
+      [26, "10:00", "Bible Study w/Janeen & Sharon B", "spiritual"],
+      [27, "10:00", "Sunnybrook Church Service Ch. 4", "spiritual"],
+      [27, "10:30", "Lutheran Church Service Ch. 5", "spiritual"],
+      [28, "10:30", "Sit & Fit", "physical"],
+      [28, "11:00", "Daily Chronicle", "cognitive"],
+      [28, "15:00", "Left, Center, Right Dice Game", "cognitive"],
+      [28, "16:00", "Buzzy Bulbs Humor/Social", "social"],
+      [29, "10:30", "Modern Jeopardy Trivia", "cognitive"],
+      [29, "11:00", "Daily Chronicle", "cognitive"],
+      [29, "15:00", "Bingo", "cognitive"],
+      [29, "16:00", "Peppermint Ice Cream Social", "social"],
+      [30, "10:30", "Bowling", "physical"],
+      [30, "11:00", "Daily Chronicle", "cognitive"],
+      [30, "15:00", "Bible Stories w/Carolyn (Storm Lake Jehovah's Witnesses)", "spiritual"],
+      [30, "16:00", "Nordic Noel Trivia/Social", "cognitive"],
+      [31, "10:30", "Remembering New Year's Eve", "cognitive"],
+      [31, "11:00", "Daily Chronicle and December Pondering Prompts", "cognitive"],
+      [31, "15:00", "Happy Hour-New Year's Eve Themed", "social"]
+    ];
+    return rows.map(function (r, i) {
+      return {
+        id: "aurelia-dec-" + pad(i + 1),
+        date: "2026-12-" + pad(r[0]),
+        time: r[1],
+        title: r[2],
+        category: r[3],
+        location: "",
+        note: ""
+      };
+    });
+  }
+
+  const AURELIA_DEC_2026_NOTES = {
+    "2026-12-01": "Christmas Decorating Begins",
+    "2026-12-02": "Christmas Decorating Begins",
+    "2026-12-03": "Christmas Decorating Begins. Birthday: Katherine C.",
+    "2026-12-04": "Christmas Decorating Begins. Hanukkah Begins.",
+    "2026-12-07": "Christmas Decorating Begins. Pearl Harbor Remembrance Day.",
+    "2026-12-11": "Birthday: Virginia K.",
+    "2026-12-21": "Winter Begins",
+    "2026-12-26": "Kwanzaa Begins. Boxing Day."
+  };
+
+  // Adds the Aurelia December 2026 activities to a community without duplicating anything already there
+  // (same date, time and title) and without overwriting day notes that already have text.
+  function mergeAureliaDecember2026(c) {
+    ensureCommunity(c);
+    if (!c.months["2026-12"]) c.months["2026-12"] = [];
+    const list = c.months["2026-12"];
+    const seen = {};
+    list.forEach(function (a) { seen[a.date + "|" + a.time + "|" + (a.title || "").trim().toLowerCase()] = true; });
+    buildAureliaDecember2026().forEach(function (a) {
+      const k = a.date + "|" + a.time + "|" + a.title.toLowerCase();
+      if (!seen[k]) { seen[k] = true; list.push(a); }
+    });
+    Object.keys(AURELIA_DEC_2026_NOTES).forEach(function (iso) {
+      if (!(c.dayNotes[iso] || "").trim()) c.dayNotes[iso] = AURELIA_DEC_2026_NOTES[iso];
+    });
+  }
+
+  function markAureliaDec2026Seeded() {
+    try { localStorage.setItem(AURELIA_DEC_2026_FLAG, "1"); } catch (e) { /* ignore */ }
+  }
+
+  function aureliaDec2026Seeded() {
+    try { return localStorage.getItem(AURELIA_DEC_2026_FLAG) === "1"; } catch (e) { return true; }
+  }
+
   function makeCommunity(name, brand, city, stateCode, pin, id) {
     const c = {
       id: id || slug(name),
@@ -1565,6 +1719,10 @@ html[data-print-measure="1"] .print-head { padding-top: calc(6px + 0.16in) !impo
       c.months["2026-09"] = buildAmesSeptember();
       c.dayNotes["2026-09-07"] = "Family picnic 2–4, courtyard, weather permitting.";
       c.dayNotes["2026-09-16"] = "Scenic drive after lunch. Dress for the weather.";
+    }
+    if (c.id === "aurelia") {
+      mergeAureliaDecember2026(c);
+      markAureliaDec2026Seeded();
     }
     return c;
   }
@@ -1611,6 +1769,12 @@ html[data-print-measure="1"] .print-head { padding-top: calc(6px + 0.16in) !impo
       if (!cur.city) cur.city = row[2];
       if (!cur.state) cur.state = row[3];
     });
+    // One time only: add Aurelia's December 2026 calendar. After this, staff edits and deletions stay as they are.
+    if (!aureliaDec2026Seeded()) {
+      const aur = state.communities.filter(function (c) { return c.id === "aurelia"; })[0];
+      if (aur) mergeAureliaDecember2026(aur);
+      markAureliaDec2026Seeded();
+    }
     state.communities.sort(function (a, b) { return a.name.localeCompare(b.name); });
     save();
   }
