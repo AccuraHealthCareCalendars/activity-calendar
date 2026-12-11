@@ -1368,6 +1368,7 @@ html[data-print-measure="1"] .print-head { padding-top: calc(6px + 0.16in) !impo
     ["sbs-ridgeview-place", "Ridgeview Place Senior Living", "Sauk Rapids", "MN", "Ridgeview Place Senior Living"],
     ["rotary-senior-living", "Rotary Senior Living", "Eagle Grove", "IA", "Rotary Senior Living"],
     ["sterling-park-senior-living", "Sterling Park Assisted & Independent Living", "Waite Park", "MN", "Sterling Park Assisted & Independent Living"],
+    ["accura-sterling-park-senior-living", "Sterling Park Senior Living", "Waite Park", "MN", "Sterling Park Senior Living"],
     ["sbs-bancroft", "Stonebridge Suites of Bancroft", "Bancroft", "IA", "Bancroft Assisted Living"],
     ["sbs-carlisle", "Stonebridge Suites of Carlisle", "Carlisle", "IA", "Carlisle Assisted & Independent Living"],
     ["sbs-carroll", "Stonebridge Suites of Carroll", "Carroll", "IA", "Carroll Independent Living"],
@@ -1583,6 +1584,16 @@ html[data-print-measure="1"] .print-head { padding-top: calc(6px + 0.16in) !impo
       // Adopt a community someone already added by hand (e.g. "Lake Andes") instead of adding a duplicate.
       if (!cur && row[0] === "lake-andes-senior-living") {
         cur = state.communities.filter(function (c) { return /lake andes/i.test(c.name || ""); })[0];
+        if (cur) {
+          if (!cur.city) cur.city = row[2];
+          if (!cur.state) cur.state = row[3];
+          return;
+        }
+      }
+      if (!cur && row[0] === "accura-sterling-park-senior-living") {
+        cur = state.communities.filter(function (c) {
+          return c.id !== "sterling-park-senior-living" && /^sterling park senior living$/i.test((c.name || "").trim());
+        })[0];
         if (cur) {
           if (!cur.city) cur.city = row[2];
           if (!cur.state) cur.state = row[3];
@@ -2138,7 +2149,8 @@ html[data-print-measure="1"] .print-head { padding-top: calc(6px + 0.16in) !impo
     if (/^tmc-/.test(c.id) || /^traditions memory care/i.test(c.name || "")) return "traditions";
     if (/^accura healthcare/i.test(c.name || "") || c.id === "aberdeen-health-rehab" ||
         c.id === "prairie-view-senior-living" || c.id === "woodlyn-heights-senior-living" ||
-        c.id === "lake-andes-senior-living" || /lake andes/i.test(c.name || "")) return "accura";
+        c.id === "lake-andes-senior-living" || /lake andes/i.test(c.name || "") ||
+        c.id === "accura-sterling-park-senior-living" || /^sterling park senior living$/i.test((c.name || "").trim())) return "accura";
     return "other";
   }
 
