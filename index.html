@@ -1518,6 +1518,9 @@ html[data-print-measure="1"] .day-clipart { width: 15pt; height: 15pt; }
     ["rotary-senior-living", "Rotary Senior Living", "Eagle Grove", "IA", "Rotary Senior Living"],
     ["sterling-park-senior-living", "Sterling Park Assisted & Independent Living", "Waite Park", "MN", "Sterling Park Assisted & Independent Living"],
     ["accura-sterling-park-senior-living", "Sterling Park Senior Living", "Waite Park", "MN", "Sterling Park Senior Living"],
+    ["accura-faulkton-senior-living", "Faulkton Senior Living", "Faulkton", "SD", "Faulkton Senior Living"],
+    ["accura-karlstad-senior-living", "Karlstad Senior Living", "Karlstad", "MN", "Karlstad Senior Living"],
+    ["accura-shell-rock-senior-living", "Shell Rock Senior Living", "Shell Rock", "IA", "Shell Rock Senior Living"],
     ["sbs-bancroft", "Stonebridge Suites of Bancroft", "Bancroft", "IA", "Bancroft Assisted Living"],
     ["sbs-carlisle", "Stonebridge Suites of Carlisle", "Carlisle", "IA", "Carlisle Assisted & Independent Living"],
     ["sbs-carroll", "Stonebridge Suites of Carroll", "Carroll", "IA", "Carroll Independent Living"],
@@ -1902,6 +1905,18 @@ html[data-print-measure="1"] .day-clipart { width: 15pt; height: 15pt; }
       if (!cur && row[0] === "accura-sterling-park-senior-living") {
         cur = state.communities.filter(function (c) {
           return c.id !== "sterling-park-senior-living" && /^sterling park senior living$/i.test((c.name || "").trim());
+        })[0];
+        if (cur) {
+          if (!cur.city) cur.city = row[2];
+          if (!cur.state) cur.state = row[3];
+          return;
+        }
+      }
+      if (!cur && (row[0] === "accura-faulkton-senior-living" || row[0] === "accura-karlstad-senior-living" || row[0] === "accura-shell-rock-senior-living")) {
+        const legacyId = row[0].replace(/^accura-/, "");
+        const targetLower = row[1].toLowerCase();
+        cur = state.communities.filter(function (c) {
+          return c.id !== legacyId && (c.name || "").trim().toLowerCase() === targetLower;
         })[0];
         if (cur) {
           if (!cur.city) cur.city = row[2];
@@ -2626,7 +2641,10 @@ html[data-print-measure="1"] .day-clipart { width: 15pt; height: 15pt; }
     if (/^accura healthcare/i.test(c.name || "") || c.id === "aberdeen-health-rehab" ||
         c.id === "prairie-view-senior-living" || c.id === "woodlyn-heights-senior-living" ||
         c.id === "lake-andes-senior-living" || /lake andes/i.test(c.name || "") ||
-        c.id === "accura-sterling-park-senior-living" || /^sterling park senior living$/i.test((c.name || "").trim())) return "accura";
+        c.id === "accura-sterling-park-senior-living" || /^sterling park senior living$/i.test((c.name || "").trim()) ||
+        c.id === "accura-faulkton-senior-living" || /^faulkton senior living$/i.test((c.name || "").trim()) ||
+        c.id === "accura-karlstad-senior-living" || /^karlstad senior living$/i.test((c.name || "").trim()) ||
+        c.id === "accura-shell-rock-senior-living" || /^shell rock senior living$/i.test((c.name || "").trim())) return "accura";
     return "other";
   }
 
